@@ -42,7 +42,7 @@ html, body, [class*="css"] {{
 }}
 .block-container {{
     max-width: 1600px;
-    padding: 1rem 2.1rem 1.5rem 2.1rem;
+    padding: .15rem 2rem .65rem 2rem;
 }}
 header[data-testid="stHeader"] {{
     background: transparent;
@@ -108,16 +108,17 @@ header[data-testid="stHeader"] {{
     color: #17442f;
     font-size: 13px;
     font-weight: 700;
-    padding: 0 5px 9px 5px;
+    padding: 0 5px 5px 5px;
+    min-height: 22px;
 }}
 .hero {{
-    min-height: 345px;
+    min-height: 350px;
     border-radius: 22px;
     overflow: hidden;
     display: flex;
     align-items: center;
-    padding: 42px 52px;
-    margin: 0 0 24px 0;
+    padding: 30px 48px;
+    margin: 0 0 17px 0;
     background-image:
       linear-gradient(90deg, rgba(4,48,31,.94) 0%,
       rgba(5,54,34,.80) 40%, rgba(5,54,34,.04) 100%),
@@ -146,7 +147,7 @@ header[data-testid="stHeader"] {{
 .hero h1 {{
     color: #fff !important;
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: clamp(34px, 3.6vw, 52px);
+    font-size: clamp(34px, 3.25vw, 48px);
     font-weight: 800;
     line-height: 1.12;
     letter-spacing: -.6px;
@@ -170,19 +171,23 @@ header[data-testid="stHeader"] {{
     font-family: 'Playfair Display', Georgia, serif;
     font-size: 27px;
     font-weight: 800;
-    margin: 8px 0 3px 0;
+    margin: 3px 0 1px 0;
 }}
 .section-subtitle {{
     color: #52665a;
     font-size: 14px;
-    margin: 0 0 16px 0;
+    margin: 0 0 11px 0;
 }}
 .method-card {{
-    height: 190px;
+    height: 150px;
     background: #fff;
     border: 1px solid #e1eadc;
     border-radius: 17px;
-    padding: 17px 16px 14px 16px;
+    padding: 17px 14px 12px 14px;
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    column-gap: 12px;
+    align-items: start;
     box-shadow: 0 5px 14px rgba(18,65,39,.07);
     position: relative;
     overflow: hidden;
@@ -206,13 +211,21 @@ header[data-testid="stHeader"] {{
     align-items: center;
     justify-content: center;
     font-size: 29px;
-    margin-bottom: 10px;
+    margin: 0;
+    grid-column: 1;
+    grid-row: 1 / span 2;
+}}
+.method-copy {{
+    grid-column: 2;
+    position: relative;
+    z-index: 1;
 }}
 .method-card h3 {{
     color: #123e2b;
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 800;
-    margin: 0 0 6px 0;
+    margin: 3px 0 7px 0;
+    line-height: 1.25;
 }}
 .method-card p {{
     color: #5e7065;
@@ -225,8 +238,8 @@ header[data-testid="stHeader"] {{
     color: white;
     border: none;
     border-radius: 25px;
-    min-height: 39px;
-    font-size: 13px;
+    min-height: 36px;
+    font-size: 12px;
     font-weight: 700;
     box-shadow: 0 3px 8px rgba(7,83,51,.12);
 }}
@@ -299,10 +312,16 @@ div[data-testid="stFileUploader"] {{
 }}
 footer {{visibility: hidden;}}
 @media (max-width: 900px) {{
-    .block-container {{padding: .8rem 1rem 1rem 1rem;}}
-    .hero {{min-height: 300px; padding: 28px 25px;}}
+    .block-container {{padding: .5rem 1rem 1rem 1rem;}}
+    .hero {{min-height: 290px; padding: 25px 24px;}}
     .hero h1 {{font-size: 34px;}}
-    .method-card {{height: auto; min-height: 175px;}}
+    .method-card {{height: auto; min-height: 145px; grid-template-columns: 62px minmax(0, 1fr);}}
+    .method-icon {{width: 54px; height: 54px;}}
+}}
+@media (max-width: 650px) {{
+    .hero {{min-height: 260px; padding: 22px 18px;}}
+    .hero h1 {{font-size: 30px;}}
+    .method-card {{min-height: 130px;}}
 }}
 </style>
 """, unsafe_allow_html=True)
@@ -363,10 +382,7 @@ with st.sidebar:
 # ---------------- HOME PAGE ----------------
 if st.session_state.active_page == "Home":
     st.markdown("""
-    <div class="topline">🌿 &nbsp; Smart Soil &nbsp; | &nbsp; Agriculture Intelligence &nbsp; ☼</div>
-    """, unsafe_allow_html=True)
-
-    st.markdown("""
+    <div class="topline">🌿 &nbsp; Smart Soil &nbsp; | &nbsp; Agriculture Intelligence</div>
     <div class="hero">
       <div class="hero-content">
         <div class="hero-pill">🌱 &nbsp; SMART AGRICULTURE PLATFORM</div>
@@ -374,22 +390,21 @@ if st.session_state.active_page == "Home":
         <p>Analyze your soil using soil values or a soil image and explore crop recommendations.</p>
       </div>
     </div>
-    """, unsafe_allow_html=True)
-
-    st.markdown("""
     <div class="section-title">🍃 &nbsp; Explore Our Features</div>
     <div class="section-subtitle">Choose an analysis method to explore your soil information.</div>
     """, unsafe_allow_html=True)
 
-    # Three methods are intentionally displayed together on the home screen.
-    col1, col2, col3 = st.columns(3, gap="medium")
+    # Three compact horizontal method cards, all visible together on the home page.
+    col1, col2, col3 = st.columns(3, gap="small")
 
     with col1:
         st.markdown("""
         <div class="method-card">
           <div class="method-icon">🌱</div>
-          <h3>Soil Values Analysis</h3>
-          <p>Enter nitrogen, phosphorus, potassium and environmental values to get a crop recommendation.</p>
+          <div class="method-copy">
+            <h3>Soil Values Analysis</h3>
+            <p>Enter nitrogen, phosphorus, potassium and environmental values to get a crop recommendation.</p>
+          </div>
         </div>
         """, unsafe_allow_html=True)
         st.button("Start Analysis  →", key="home_values", use_container_width=True,
@@ -399,8 +414,10 @@ if st.session_state.active_page == "Home":
         st.markdown("""
         <div class="method-card">
           <div class="method-icon">🖼️</div>
-          <h3>Upload Soil Image</h3>
-          <p>Select a soil photo from your device to view it for soil texture analysis.</p>
+          <div class="method-copy">
+            <h3>Upload Soil Image</h3>
+            <p>Select a soil photo from your device for soil texture analysis.</p>
+          </div>
         </div>
         """, unsafe_allow_html=True)
         st.button("Upload Image  →", key="home_image", use_container_width=True,
@@ -410,8 +427,10 @@ if st.session_state.active_page == "Home":
         st.markdown("""
         <div class="method-card">
           <div class="method-icon">📸</div>
-          <h3>Capture Soil Image</h3>
-          <p>Use your device camera to take a live picture of your soil sample.</p>
+          <div class="method-copy">
+            <h3>Capture Soil Image</h3>
+            <p>Take a soil photo directly using your device camera.</p>
+          </div>
         </div>
         """, unsafe_allow_html=True)
         st.button("Open Camera  →", key="home_camera", use_container_width=True,
