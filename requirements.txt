@@ -1,7 +1,6 @@
+
 streamlit
 pandas
 numpy
 pillow
 scikit-learn
-tensorflow
-h5py
