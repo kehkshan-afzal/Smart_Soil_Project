@@ -41,18 +41,22 @@ html, body, [class*="css"] {{
     color: var(--ink);
 }}
 .block-container {{
-    max-width: 1600px;
+    max-width: 1800px;
     padding: .15rem 2rem .65rem 2rem;
 }}
 header[data-testid="stHeader"] {{
     background: transparent;
+    height: 0;
 }}
+[data-testid="stToolbar"] {{ display: none; }}
 [data-testid="stSidebar"] {{
+    width: 245px !important;
+    min-width: 245px !important;
     background: linear-gradient(180deg, #063824 0%, #06402b 72%, #052f20 100%);
     border-right: 1px solid rgba(255,255,255,.08);
 }}
 [data-testid="stSidebar"] > div:first-child {{
-    padding: 1.1rem .85rem 1rem .85rem;
+    padding: .65rem .75rem .65rem .75rem;
 }}
 [data-testid="stSidebar"] * {{
     color: #f5fbf4;
@@ -63,7 +67,7 @@ header[data-testid="stHeader"] {{
 }}
 .brand {{
     text-align: center;
-    padding: 8px 0 12px 0;
+    padding: 3px 0 8px 0;
 }}
 .brand-mark {{
     font-size: 48px;
@@ -71,16 +75,17 @@ header[data-testid="stHeader"] {{
 }}
 .brand-title {{
     color: white;
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 30px;
-    font-weight: 700;
+    font-family: 'DM Sans', Arial, sans-serif;
+    font-size: 25px;
+    font-weight: 800;
     line-height: 1.15;
 }}
 .brand-sub {{
     color: #d2e4d5;
-    font-family: Georgia, serif;
-    font-size: 14px;
-    margin-top: 5px;
+    font-family: 'DM Sans', Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    margin-top: 4px;
 }}
 [data-testid="stSidebar"] [data-testid="stRadio"] label {{
     padding: 9px 11px;
@@ -91,15 +96,16 @@ header[data-testid="stHeader"] {{
     background: rgba(255,255,255,.10);
 }}
 .sidebar-bottom {{
-    margin-top: 28px;
-    padding: 18px 8px 8px 8px;
+    margin-top: 18px;
+    padding: 12px 8px 5px 8px;
     text-align: center;
     border-top: 1px solid rgba(220,245,224,.24);
     color: #e3f1e4;
-    font-family: Georgia, serif;
-    font-style: italic;
-    font-size: 16px;
-    line-height: 1.45;
+    font-family: 'DM Sans', Arial, sans-serif;
+    font-style: normal;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
 }}
 .topline {{
     display: flex;
@@ -108,17 +114,19 @@ header[data-testid="stHeader"] {{
     color: #17442f;
     font-size: 13px;
     font-weight: 700;
-    padding: 0 5px 5px 5px;
-    min-height: 22px;
+    padding: 0 5px 3px 5px;
+    min-height: 18px;
 }}
 .hero {{
-    min-height: 350px;
+    height: 300px;
+    min-height: 300px;
+    box-sizing: border-box;
     border-radius: 22px;
     overflow: hidden;
     display: flex;
     align-items: center;
-    padding: 30px 48px;
-    margin: 0 0 17px 0;
+    padding: 24px 42px;
+    margin: 0 0 10px 0;
     background-image:
       linear-gradient(90deg, rgba(4,48,31,.94) 0%,
       rgba(5,54,34,.80) 40%, rgba(5,54,34,.04) 100%),
@@ -146,11 +154,11 @@ header[data-testid="stHeader"] {{
 }}
 .hero h1 {{
     color: #fff !important;
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: clamp(34px, 3.25vw, 48px);
+    font-family: 'DM Sans', Arial, sans-serif;
+    font-size: clamp(34px, 2.8vw, 42px);
     font-weight: 800;
     line-height: 1.12;
-    letter-spacing: -.6px;
+    letter-spacing: -1.2px;
     margin: 0 0 13px 0;
 }}
 .hero h1 span {{
@@ -168,25 +176,26 @@ header[data-testid="stHeader"] {{
     align-items: center;
     gap: 11px;
     color: #10452e;
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 27px;
+    font-family: 'DM Sans', Arial, sans-serif;
+    font-size: 23px;
     font-weight: 800;
-    margin: 3px 0 1px 0;
+    margin: 0 0 0 0;
 }}
 .section-subtitle {{
     color: #52665a;
-    font-size: 14px;
-    margin: 0 0 11px 0;
+    font-size: 13px;
+    margin: 0 0 8px 0;
 }}
 .method-card {{
-    height: 150px;
+    height: 142px;
+    box-sizing: border-box;
     background: #fff;
     border: 1px solid #e1eadc;
     border-radius: 17px;
-    padding: 17px 14px 12px 14px;
+    padding: 14px 13px 10px 13px;
     display: grid;
-    grid-template-columns: 76px minmax(0, 1fr);
-    column-gap: 12px;
+    grid-template-columns: 62px minmax(0, 1fr);
+    column-gap: 10px;
     align-items: start;
     box-shadow: 0 5px 14px rgba(18,65,39,.07);
     position: relative;
@@ -203,14 +212,14 @@ header[data-testid="stHeader"] {{
     background: #edf7e9;
 }}
 .method-icon {{
-    width: 58px;
-    height: 58px;
+    width: 50px;
+    height: 50px;
     border-radius: 50%;
     background: #e6f3dc;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 29px;
+    font-size: 25px;
     margin: 0;
     grid-column: 1;
     grid-row: 1 / span 2;
@@ -222,15 +231,15 @@ header[data-testid="stHeader"] {{
 }}
 .method-card h3 {{
     color: #123e2b;
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 800;
-    margin: 3px 0 7px 0;
+    margin: 2px 0 6px 0;
     line-height: 1.25;
 }}
 .method-card p {{
     color: #5e7065;
-    font-size: 12px;
-    line-height: 1.45;
+    font-size: 11px;
+    line-height: 1.4;
     margin: 0;
 }}
 .stButton > button {{
@@ -238,7 +247,7 @@ header[data-testid="stHeader"] {{
     color: white;
     border: none;
     border-radius: 25px;
-    min-height: 36px;
+    min-height: 35px;
     font-size: 12px;
     font-weight: 700;
     box-shadow: 0 3px 8px rgba(7,83,51,.12);
@@ -310,18 +319,33 @@ div[data-testid="stFileUploader"] {{
     border-radius: 12px;
     padding: 12px;
 }}
+/* Keep the complete home dashboard visible on a standard laptop/desktop viewport. */
+@media (min-width: 901px) {{
+    .block-container {{padding-top: .1rem; padding-bottom: .25rem;}}
+    .hero {{height: 285px; min-height: 285px;}}
+    .hero-pill {{padding: 7px 13px; margin-bottom: 11px;}}
+    .hero h1 {{font-size: clamp(34px, 2.65vw, 40px); margin-bottom: 9px;}}
+    .hero p {{font-size: 14px; line-height: 1.45; margin-bottom: 0;}}
+    .section-title {{font-size: 22px;}}
+    .section-subtitle {{margin-bottom: 7px;}}
+    .method-card {{height: 132px; padding: 12px 12px 9px 12px;}}
+    .method-card p {{font-size: 11px; line-height: 1.35;}}
+    .stButton > button {{min-height: 31px;}}
+}}
 footer {{visibility: hidden;}}
 @media (max-width: 900px) {{
+    [data-testid="stSidebar"] {{width: 245px !important; min-width: 245px !important;}}
     .block-container {{padding: .5rem 1rem 1rem 1rem;}}
-    .hero {{min-height: 290px; padding: 25px 24px;}}
-    .hero h1 {{font-size: 34px;}}
-    .method-card {{height: auto; min-height: 145px; grid-template-columns: 62px minmax(0, 1fr);}}
+    .hero {{height: 285px; min-height: 285px; padding: 22px 24px;}}
+    .hero h1 {{font-size: 36px;}}
+    .method-card {{height: 142px; min-height: 142px; grid-template-columns: 58px minmax(0, 1fr);}}
     .method-icon {{width: 54px; height: 54px;}}
 }}
 @media (max-width: 650px) {{
-    .hero {{min-height: 260px; padding: 22px 18px;}}
+    [data-testid="stSidebar"] {{width: 100% !important; min-width: 100% !important;}}
+    .hero {{height: 250px; min-height: 250px; padding: 18px 16px;}}
     .hero h1 {{font-size: 30px;}}
-    .method-card {{min-height: 130px;}}
+    .method-card {{height: auto; min-height: 130px;}}
 }}
 </style>
 """, unsafe_allow_html=True)
@@ -364,7 +388,7 @@ with st.sidebar:
     <hr>
     """, unsafe_allow_html=True)
 
-    pages = ["Home", "About Project", "Soil Values Analysis", "Soil Image Analysis", "Camera Capture"]
+    pages = ["Home", "Soil Values Analysis", "Soil Image Analysis", "About Project"]
     st.radio(
         "Navigation",
         pages,
@@ -394,8 +418,8 @@ if st.session_state.active_page == "Home":
     <div class="section-subtitle">Choose an analysis method to explore your soil information.</div>
     """, unsafe_allow_html=True)
 
-    # Three compact horizontal method cards, all visible together on the home page.
-    col1, col2, col3 = st.columns(3, gap="small")
+    # Three compact feature cards, matching the reference dashboard layout.
+    col1, col2, col3 = st.columns(3, gap="medium")
 
     with col1:
         st.markdown("""
@@ -415,12 +439,12 @@ if st.session_state.active_page == "Home":
         <div class="method-card">
           <div class="method-icon">🖼️</div>
           <div class="method-copy">
-            <h3>Upload Soil Image</h3>
-            <p>Select a soil photo from your device for soil texture analysis.</p>
+            <h3>Soil Image Analysis</h3>
+            <p>Upload a soil image or capture one using your camera for soil texture analysis.</p>
           </div>
         </div>
         """, unsafe_allow_html=True)
-        st.button("Upload Image  →", key="home_image", use_container_width=True,
+        st.button("Analyze Image  →", key="home_image", use_container_width=True,
                   on_click=go_to, args=("Soil Image Analysis",))
 
     with col3:
@@ -428,38 +452,13 @@ if st.session_state.active_page == "Home":
         <div class="method-card">
           <div class="method-icon">📸</div>
           <div class="method-copy">
-            <h3>Capture Soil Image</h3>
-            <p>Take a soil photo directly using your device camera.</p>
+            <h3>About Project</h3>
+            <p>Learn more about our project, machine learning model and objectives.</p>
           </div>
         </div>
         """, unsafe_allow_html=True)
-        st.button("Open Camera  →", key="home_camera", use_container_width=True,
-                  on_click=go_to, args=("Camera Capture",))
-
-
-# ---------------- ABOUT PROJECT ----------------
-elif st.session_state.active_page == "About Project":
-    st.markdown("""
-    <div class="page-banner">
-      <h1>ℹ️ About Project</h1>
-      <p>Learn more about Smart Soil and its soil analysis features.</p>
-    </div>
-    """, unsafe_allow_html=True)
-
-    st.markdown("""
-    <div class="form-panel">
-      <h2>Smart Soil – Agriculture Intelligence</h2>
-      <p>Smart Soil is a machine learning based project designed to support soil analysis
-      and crop recommendation. It provides options to enter soil values, upload a soil
-      image, or capture a soil image using a device camera.</p>
-      <h3>Project Features</h3>
-      <ul>
-        <li><b>Soil Values Analysis:</b> Uses nitrogen, phosphorus, potassium, temperature, humidity, pH and rainfall values to recommend a crop.</li>
-        <li><b>Soil Image Analysis:</b> Allows users to upload a soil image for analysis.</li>
-        <li><b>Camera Capture:</b> Allows users to capture a soil image directly with their device camera.</li>
-      </ul>
-    </div>
-    """, unsafe_allow_html=True)
+        st.button("Know More  →", key="home_about", use_container_width=True,
+                  on_click=go_to, args=("About Project",))
 
 
 # ---------------- SOIL VALUES ----------------
@@ -522,28 +521,47 @@ elif st.session_state.active_page == "Soil Image Analysis":
     </div>
     """, unsafe_allow_html=True)
 
-    uploaded_image = st.file_uploader("Choose a soil image", type=["jpg", "jpeg", "png"])
-    if uploaded_image is not None:
-        soil_image = Image.open(uploaded_image).convert("RGB")
-        st.image(soil_image, caption="Uploaded Soil Image", use_container_width=True)
-        st.success("Image uploaded successfully.")
+    upload_col, camera_col = st.columns(2, gap="large")
+    with upload_col:
+        st.subheader("Upload an Image")
+        uploaded_image = st.file_uploader("Choose a soil image", type=["jpg", "jpeg", "png"])
+        if uploaded_image is not None:
+            soil_image = Image.open(uploaded_image).convert("RGB")
+            st.image(soil_image, caption="Uploaded Soil Image", use_container_width=True)
+            st.success("Image uploaded successfully.")
+    with camera_col:
+        st.subheader("Capture with Camera")
+        camera_image = st.camera_input("Take a picture of your soil")
+        if camera_image is not None:
+            captured_soil = Image.open(camera_image).convert("RGB")
+            st.image(captured_soil, caption="Captured Soil Image", use_container_width=True)
+            st.success("Soil image captured successfully.")
 
     st.info("The soil texture classifier still needs to be connected before image predictions can be displayed.")
 
 
-# ---------------- CAMERA CAPTURE ----------------
-elif st.session_state.active_page == "Camera Capture":
+# ---------------- ABOUT PROJECT ----------------
+elif st.session_state.active_page == "About Project":
     st.markdown("""
     <div class="page-banner">
-      <h1>📸 Capture Soil Image</h1>
-      <p>Use your device camera to take a picture of your soil sample.</p>
+      <h1>🌿 About Smart Soil</h1>
+      <p>A machine-learning based platform designed to support smarter agricultural decisions.</p>
     </div>
     """, unsafe_allow_html=True)
-
-    camera_image = st.camera_input("Take a picture of your soil")
-    if camera_image is not None:
-        soil_image = Image.open(camera_image).convert("RGB")
-        st.image(soil_image, caption="Captured Soil Image", use_container_width=True)
-        st.success("Soil image captured successfully.")
-
-    st.info("The soil texture classifier still needs to be connected before image predictions can be displayed.")
+    st.markdown("""
+    <div class="form-panel">
+      <h3>Project Overview</h3>
+      <p>Smart Soil helps users explore crop recommendations by entering soil nutrient values
+      and environmental conditions. The platform also provides options to upload or capture
+      a soil image for soil texture analysis.</p>
+      <h3>Crop Recommendation</h3>
+      <p>The crop recommendation feature uses a trained machine learning model. It takes
+      Nitrogen, Phosphorus, Potassium, temperature, humidity, pH and rainfall as input.</p>
+      <h3>Project Objectives</h3>
+      <ul>
+        <li>Make soil information easier to explore.</li>
+        <li>Provide crop recommendations from soil and environmental values.</li>
+        <li>Offer a simple interface for uploading or capturing soil images.</li>
+      </ul>
+    </div>
+    """, unsafe_allow_html=True)
