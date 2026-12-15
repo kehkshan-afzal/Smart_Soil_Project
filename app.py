@@ -1,239 +1,331 @@
-
+import os
+import pickle
 import streamlit as st
 import pandas as pd
 import numpy as np
-import pickle
-import os
 from PIL import Image
 
-# ================= PAGE CONFIG =================
+# -------------------- PAGE CONFIG --------------------
 st.set_page_config(
-    page_title="Smart Soil | Crop Intelligence",
+    page_title="Smart Soil | Agriculture Intelligence",
     page_icon="🌱",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
-# ================= PROFESSIONAL DESIGN =================
+# -------------------- THEME --------------------
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
 
+:root {
+    --forest: #103b2b;
+    --forest-dark: #092f22;
+    --green: #26764b;
+    --lime: #d8f4a4;
+    --cream: #f5f8f1;
+    --muted: #68796e;
+}
 html, body, [class*="css"] {
     font-family: 'DM Sans', sans-serif;
 }
-
 .stApp {
-    background: #F5F8F5;
-    color: #253A30;
+    background: var(--cream);
+    color: #20382b;
 }
-
 .block-container {
-    max-width: 1250px;
-    padding-top: 2rem;
-    padding-bottom: 3rem;
+    max-width: 1450px;
+    padding: 1.35rem 2rem 3rem 2rem;
 }
-
-/* SIDEBAR */
+header[data-testid="stHeader"] {
+    background: transparent;
+}
 [data-testid="stSidebar"] {
-    background: #12352B;
+    background: linear-gradient(180deg, #0d3828 0%, #123f2d 72%, #0a3022 100%);
+    border-right: 1px solid rgba(255,255,255,.08);
 }
-
+[data-testid="stSidebar"] > div:first-child {
+    padding-top: 1.5rem;
+}
 [data-testid="stSidebar"] * {
-    color: #F5F8F5 !important;
+    color: #f6fbf5;
 }
-
-[data-testid="stSidebar"] hr {
-    border-color: #426052;
-}
-
 [data-testid="stSidebar"] [data-testid="stRadio"] label {
-    font-size: 15px;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-weight: 600;
 }
-
-/* BRAND */
-.brand-name {
-    color: white;
-    font-size: 25px;
+[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
+    background: rgba(255,255,255,.09);
+}
+[data-testid="stSidebar"] hr {
+    border-color: rgba(255,255,255,.2);
+}
+.sidebar-brand {
+    padding: 10px 8px 24px 8px;
+}
+.sidebar-brand .logo {
+    font-size: 35px;
+    line-height: 1.2;
+}
+.sidebar-brand .name {
+    font-size: 27px;
+    line-height: 1.1;
     font-weight: 800;
-    letter-spacing: -0.7px;
+    letter-spacing: -.8px;
 }
-
-.brand-caption {
-    color: #B9D3C3;
-    font-size: 11px;
-    letter-spacing: 2px;
+.sidebar-brand .sub {
+    color: #c6dfc9;
+    font-size: 12px;
+    letter-spacing: 1.4px;
     text-transform: uppercase;
+    margin-top: 7px;
 }
-
-/* HERO */
-.hero {
-    min-height: 390px;
-    padding: 55px 48px;
-    border-radius: 22px;
+.sidebar-footer {
+    margin-top: 55px;
+    padding: 22px 8px;
+    border-top: 1px solid rgba(255,255,255,.18);
+    color: #d8ead9;
+    font-family: Georgia, serif;
+    font-style: italic;
+    text-align: center;
+    line-height: 1.5;
+}
+.topbar {
     display: flex;
-    flex-direction: column;
-    justify-content: center;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    color: #214b35;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 0 5px 13px 5px;
+}
+.hero {
+    position: relative;
+    min-height: 385px;
+    border-radius: 22px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 48px 54px;
+    margin: 3px 0 28px 0;
     background:
-        linear-gradient(
-            90deg,
-            rgba(18,53,43,0.94) 0%,
-            rgba(18,53,43,0.78) 48%,
-            rgba(18,53,43,0.16) 100%
-        ),
-        url("https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1800&q=85");
+      linear-gradient(90deg, rgba(5,48,31,.96) 0%,
+      rgba(8,55,34,.83) 39%, rgba(8,55,34,.20) 100%),
+      url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=90");
     background-size: cover;
     background-position: center;
-    margin-bottom: 34px;
-    box-shadow: 0 12px 30px rgba(18,53,43,0.12);
+    box-shadow: 0 14px 35px rgba(17,61,39,.13);
 }
-
-.hero-tag {
-    color: #D5E9D9;
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 690px;
+}
+.hero-pill {
+    display: inline-block;
+    color: #f1f8eb;
+    background: rgba(255,255,255,.10);
+    border: 1px solid rgba(220,245,204,.35);
+    border-radius: 30px;
+    padding: 8px 15px;
     font-size: 12px;
     font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
 }
-
 .hero h1 {
-    color: #FFFFFF;
-    font-size: clamp(32px, 4vw, 48px);
+    color: #fff !important;
+    font-size: clamp(34px, 4vw, 54px);
+    line-height: 1.12;
     font-weight: 800;
-    line-height: 1.15;
-    max-width: 700px;
-    margin: 17px 0;
+    letter-spacing: -1.2px;
+    margin: 0 0 15px 0;
 }
-
+.hero h1 span {
+    color: var(--lime);
+}
 .hero p {
-    color: #EDF4EE;
-    font-size: 16px;
-    line-height: 1.7;
-    max-width: 580px;
+    color: #f1f6ee;
+    font-size: 17px;
+    line-height: 1.55;
+    max-width: 560px;
+    margin: 0 0 22px 0;
 }
-
-/* HEADINGS */
-.section-title {
-    color: #12352B;
-    font-size: 27px;
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #123e2b;
+    font-size: 25px;
     font-weight: 800;
-    margin-top: 24px;
-    margin-bottom: 5px;
+    margin: 22px 0 15px 2px;
 }
-
-.section-caption {
-    color: #718078;
-    font-size: 14px;
-    margin-bottom: 22px;
+.section-heading .leaf {
+    font-size: 28px;
 }
-
-/* CARDS */
 .feature-card {
-    background: #FFFFFF;
-    border: 1px solid #E4EBE4;
-    border-radius: 17px;
-    padding: 25px;
-    min-height: 185px;
-    box-shadow: 0 5px 18px rgba(18,53,43,0.045);
+    position: relative;
+    min-height: 180px;
+    background: #fff;
+    border: 1px solid #e2eae0;
+    border-radius: 18px;
+    padding: 24px 23px;
+    box-shadow: 0 5px 16px rgba(21,60,37,.055);
+    overflow: hidden;
 }
-
+.feature-card:after {
+    content: "✧";
+    position: absolute;
+    right: 18px;
+    bottom: -26px;
+    color: #e7f2e4;
+    font-size: 100px;
+}
 .feature-icon {
-    font-size: 30px;
-    margin-bottom: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: #e8f5dc;
+    font-size: 34px;
+    margin-bottom: 13px;
 }
-
 .feature-card h3 {
-    color: #174B36;
-    font-size: 19px;
-    font-weight: 700;
+    color: #123e2b;
+    font-size: 20px;
+    font-weight: 800;
+    margin: 0 0 8px 0;
 }
-
 .feature-card p {
-    color: #718078;
+    color: #68796e;
     font-size: 14px;
-    line-height: 1.65;
+    line-height: 1.55;
+    min-height: 45px;
+    margin: 0;
 }
-
-/* FORM PANEL */
-.panel {
-    background: #FFFFFF;
-    border: 1px solid #E3EAE3;
+.step-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-height: 94px;
+    padding: 17px;
+    background: #fff;
+    border: 1px solid #e2eae0;
+    border-radius: 16px;
+    box-shadow: 0 4px 14px rgba(21,60,37,.045);
+}
+.step-number {
+    flex: 0 0 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #10442e;
+    color: white;
+    font-size: 19px;
+    font-weight: 800;
+}
+.step-card strong {
+    color: #183b2a;
+    font-size: 15px;
+}
+.step-card small {
+    color: #68796e;
+    font-size: 12px;
+}
+.page-intro {
+    background: linear-gradient(120deg, #103b2b, #286348);
+    color: white;
+    padding: 28px 32px;
+    border-radius: 18px;
+    margin: 6px 0 22px 0;
+}
+.page-intro h1 {
+    color: white !important;
+    font-size: 30px;
+    margin: 0 0 7px 0;
+}
+.page-intro p {
+    color: #e0eee3;
+    margin: 0;
+}
+.form-card {
+    background: #fff;
+    border: 1px solid #e2eae0;
     border-radius: 17px;
     padding: 25px;
-    margin-bottom: 20px;
+    box-shadow: 0 5px 16px rgba(21,60,37,.045);
 }
-
-/* BUTTONS */
-.stButton > button,
-.stFormSubmitButton > button {
-    background: #26764E;
-    color: white;
-    border: none;
-    border-radius: 9px;
-    min-height: 44px;
-    font-weight: 700;
-}
-
-.stButton > button:hover,
-.stFormSubmitButton > button:hover {
-    background: #174B36;
-    color: white;
-    border: none;
-}
-
-/* METRICS */
-[data-testid="stMetric"] {
-    background: white;
-    border: 1px solid #E3EAE3;
-    border-radius: 13px;
-    padding: 17px;
-}
-
-/* RESULT */
-.result-panel {
-    background: #EAF3EB;
-    border: 1px solid #D0E2D2;
+.result-card {
+    background: #eaf4e8;
+    border: 1px solid #cfe2ca;
     border-radius: 17px;
-    padding: 28px;
+    padding: 26px;
     text-align: center;
 }
-
-.result-label {
-    color: #53745D;
+.result-kicker {
+    color: #55745d;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 1.5px;
 }
-
 .result-crop {
-    color: #174B36;
-    font-size: 36px;
+    color: #12452e;
+    font-size: 37px;
     font-weight: 800;
-    margin: 10px 0;
+    margin: 8px 0;
 }
-
-h1, h2, h3 {
-    color: #12352B;
+.stButton > button, .stFormSubmitButton > button {
+    background: #17613d;
+    color: white;
+    border: 0;
+    border-radius: 10px;
+    font-weight: 700;
+    min-height: 43px;
 }
-
-footer {
-    visibility: hidden;
+.stButton > button:hover, .stFormSubmitButton > button:hover {
+    background: #0c432b;
+    color: white;
+    border: 0;
 }
+div[data-testid="stMetric"] {
+    background: white;
+    border: 1px solid #e2eae0;
+    border-radius: 13px;
+    padding: 14px;
+}
+div[data-testid="stFileUploader"] {
+    background: #fbfcf9;
+    border: 1px dashed #b7cbb9;
+    border-radius: 13px;
+    padding: 12px;
+}
+.stTabs [data-baseweb="tab-list"] {
+    gap: 10px;
+}
+.stTabs [data-baseweb="tab"] {
+    background: #eaf1e8;
+    border-radius: 9px 9px 0 0;
+    padding: 10px 18px;
+}
+footer {visibility: hidden;}
 </style>
 """, unsafe_allow_html=True)
 
 
-# ================= LOAD CROP MODEL =================
+# -------------------- MODEL --------------------
 @st.cache_resource
 def load_crop_model():
     model_path = "crop_recommendation_model.pkl"
-
     if not os.path.exists(model_path):
         return None
-
-    with open(model_path, "rb") as file:
-        return pickle.load(file)
-
+    with open(model_path, "rb") as f:
+        return pickle.load(f)
 
 try:
     crop_model = load_crop_model()
@@ -241,364 +333,204 @@ except Exception:
     crop_model = None
 
 
-# ================= SIDEBAR =================
+# -------------------- NAVIGATION --------------------
+if "page" not in st.session_state:
+    st.session_state.page = "Home"
+
 with st.sidebar:
+    st.markdown("""
+    <div class="sidebar-brand">
+      <div class="logo">🌱</div>
+      <div class="name">Smart Soil</div>
+      <div class="sub">Agriculture Intelligence</div>
+    </div>
+    <hr>
+    """, unsafe_allow_html=True)
 
-    st.markdown(
-        '<div class="brand-name">🌱 Smart Soil</div>',
-        unsafe_allow_html=True
-    )
-
-    st.markdown(
-        '<div class="brand-caption">Agriculture Intelligence</div>',
-        unsafe_allow_html=True
-    )
-
-    st.markdown("---")
-
-    st.markdown("### Navigation")
-
-    page = st.radio(
-        "Select Page",
-        [
-            "Home",
-            "Soil Values Analysis",
-            "Soil Image Analysis",
-            "About Project"
-        ],
+    page_options = [
+        "Home",
+        "Soil Values Analysis",
+        "Soil Image Analysis",
+        "About Project"
+    ]
+    selected = st.radio(
+        "Navigation",
+        page_options,
+        index=page_options.index(st.session_state.page),
         label_visibility="collapsed"
     )
-
-    st.markdown("---")
-
-    st.markdown(
-        "<p style='color:#B9D3C3;font-size:12px;'>"
-        "SMARTER SOIL. BETTER FARMING."
-        "</p>",
-        unsafe_allow_html=True
-    )
-
-
-# ================= HOME PAGE =================
-if page == "Home":
+    st.session_state.page = selected
 
     st.markdown("""
-    <div class="hero">
-        <div class="hero-tag">SMART AGRICULTURE PLATFORM</div>
-        <h1>Smart Soil Analysis &<br>Crop Recommendation</h1>
-        <p>
-        Analyze your soil using soil values or a soil image
-        and explore crop recommendations.
-        </p>
+    <div class="sidebar-footer">
+      🌱<br>
+      Smarter Soil.<br>Better Farming.
     </div>
     """, unsafe_allow_html=True)
 
-    st.markdown(
-        '<div class="section-title">Explore Our Features</div>',
-        unsafe_allow_html=True
-    )
 
-    st.markdown(
-        '<div class="section-caption">'
-        'Choose an analysis method to explore your soil information.'
-        '</div>',
-        unsafe_allow_html=True
-    )
+# -------------------- HOME --------------------
+if st.session_state.page == "Home":
+    st.markdown("""
+    <div class="topbar">🌿 &nbsp; Smart Soil &nbsp; | &nbsp; Agriculture Intelligence</div>
+    <div class="hero">
+      <div class="hero-content">
+        <div class="hero-pill">🌿 &nbsp; SMART AGRICULTURE PLATFORM</div>
+        <h1>Smart Soil Analysis &<br><span>Crop Recommendation</span></h1>
+        <p>Analyze your soil using soil values or a soil image and explore crop recommendations.</p>
+      </div>
+    </div>
+    """, unsafe_allow_html=True)
 
-    col1, col2 = st.columns(2)
+    st.markdown('<div class="section-heading"><span class="leaf">🌿</span> Explore Our Features</div>', unsafe_allow_html=True)
 
-    with col1:
+    c1, c2 = st.columns(2, gap="large")
+    with c1:
         st.markdown("""
         <div class="feature-card">
-            <div class="feature-icon">🌿</div>
-            <h3>Soil Values Analysis</h3>
-            <p>
-            Enter nitrogen, phosphorus, potassium and
-            environmental parameters to receive a suitable
-            crop recommendation.
-            </p>
+          <div class="feature-icon">🧪</div>
+          <h3>Soil Values Analysis</h3>
+          <p>Enter nitrogen, phosphorus, potassium and environmental parameters to get a crop recommendation.</p>
         </div>
         """, unsafe_allow_html=True)
-
-        if st.button("Explore Soil Analysis", key="home_values",
-                     use_container_width=True):
-            st.session_state["navigation"] = "Soil Values Analysis"
+        if st.button("Analyze Soil  →", key="go_values", use_container_width=True):
+            st.session_state.page = "Soil Values Analysis"
             st.rerun()
 
-    with col2:
+    with c2:
         st.markdown("""
         <div class="feature-card">
-            <div class="feature-icon">📷</div>
-            <h3>Soil Image Analysis</h3>
-            <p>
-            Upload a soil image or capture a picture
-            using your camera for soil texture analysis.
-            </p>
+          <div class="feature-icon">📷</div>
+          <h3>Soil Image Analysis</h3>
+          <p>Upload a soil image or capture one using your camera for soil texture analysis.</p>
         </div>
         """, unsafe_allow_html=True)
-
-        if st.button("Explore Image Analysis", key="home_image",
-                     use_container_width=True):
-            st.session_state["navigation"] = "Soil Image Analysis"
+        if st.button("Analyze Image  →", key="go_image", use_container_width=True):
+            st.session_state.page = "Soil Image Analysis"
             st.rerun()
 
-    st.markdown(
-        '<div class="section-title">How It Works</div>',
-        unsafe_allow_html=True
-    )
-
-    a, b, c = st.columns(3)
-
-    steps = [
-        ("01", "Choose Method", "Select numerical or image analysis."),
-        ("02", "Provide Information", "Enter soil values or upload an image."),
-        ("03", "Explore Results", "View the available analysis results.")
-    ]
-
-    for column, (number, heading, description) in zip(
-        [a, b, c], steps
-    ):
-        with column:
+    st.markdown('<div class="section-heading"><span class="leaf">🌱</span> How It Works</div>', unsafe_allow_html=True)
+    s1, s2, s3 = st.columns(3, gap="medium")
+    for col, num, title, desc in [
+        (s1, "01", "Choose Method", "Select numerical or image analysis."),
+        (s2, "02", "Provide Information", "Enter soil values or upload an image."),
+        (s3, "03", "View Results", "Explore your available analysis results.")
+    ]:
+        with col:
             st.markdown(f"""
-            <div class="feature-card">
-                <div class="feature-icon">{number}</div>
-                <h3>{heading}</h3>
-                <p>{description}</p>
+            <div class="step-card">
+              <div class="step-number">{num}</div>
+              <div><strong>{title}</strong><br><small>{desc}</small></div>
             </div>
             """, unsafe_allow_html=True)
 
 
-# ================= SOIL VALUES PAGE =================
-elif page == "Soil Values Analysis":
-
-    st.title("🌿 Soil Values Analysis")
-
-    st.markdown(
-        '<div class="section-caption">'
-        'Provide your soil and environmental parameters below.'
-        '</div>',
-        unsafe_allow_html=True
-    )
-
-    st.markdown('<div class="panel">', unsafe_allow_html=True)
-
-    st.subheader("Soil & Environmental Parameters")
-
-    with st.form("soil_form"):
-
-        left, right = st.columns(2)
-
-        with left:
-            nitrogen = st.number_input(
-                "Nitrogen (N)", min_value=0.0, value=90.0
-            )
-            phosphorus = st.number_input(
-                "Phosphorus (P)", min_value=0.0, value=42.0
-            )
-            potassium = st.number_input(
-                "Potassium (K)", min_value=0.0, value=43.0
-            )
-            temperature = st.number_input(
-                "Temperature (°C)", value=20.8
-            )
-
-        with right:
-            humidity = st.number_input(
-                "Humidity (%)",
-                min_value=0.0,
-                max_value=100.0,
-                value=82.0
-            )
-            ph = st.number_input(
-                "Soil pH",
-                min_value=0.0,
-                max_value=14.0,
-                value=6.5
-            )
-            rainfall = st.number_input(
-                "Rainfall (mm)", min_value=0.0, value=202.0
-            )
-
-        submitted = st.form_submit_button(
-            "Analyze Soil →",
-            use_container_width=True
-        )
-
-    st.markdown('</div>', unsafe_allow_html=True)
-
-    if submitted:
-
-        if crop_model is None:
-            st.error(
-                "Crop model could not be loaded. "
-                "Please check the model filename in your GitHub repository."
-            )
-
-        else:
-            try:
-                input_data = np.array([[
-                    nitrogen,
-                    phosphorus,
-                    potassium,
-                    temperature,
-                    humidity,
-                    ph,
-                    rainfall
-                ]])
-
-                prediction = crop_model.predict(input_data)[0]
-
-                st.markdown("""
-                <div class="result-panel">
-                    <div class="result-label">
-                    YOUR CROP RECOMMENDATION
-                    </div>
-                """, unsafe_allow_html=True)
-
-                st.markdown(
-                    f'<div class="result-crop">🌱 {str(prediction).capitalize()}</div>',
-                    unsafe_allow_html=True
-                )
-
-                st.markdown(
-                    '<div style="color:#53745D;">'
-                    'Based on your entered soil parameters.'
-                    '</div></div>',
-                    unsafe_allow_html=True
-                )
-
-                st.write("")
-                st.subheader("Soil Analysis Summary")
-
-                result_df = pd.DataFrame({
-                    "Parameter": [
-                        "Nitrogen (N)",
-                        "Phosphorus (P)",
-                        "Potassium (K)",
-                        "Temperature (°C)",
-                        "Humidity (%)",
-                        "Soil pH",
-                        "Rainfall (mm)"
-                    ],
-                    "Value": [
-                        nitrogen,
-                        phosphorus,
-                        potassium,
-                        temperature,
-                        humidity,
-                        ph,
-                        rainfall
-                    ]
-                })
-
-                st.dataframe(
-                    result_df,
-                    use_container_width=True,
-                    hide_index=True
-                )
-
-            except Exception as error:
-                st.error(f"Prediction error: {error}")
-
-
-# ================= SOIL IMAGE PAGE =================
-elif page == "Soil Image Analysis":
-
-    st.title("📷 Soil Image Analysis")
-
-    st.markdown(
-        '<div class="section-caption">'
-        'Upload a soil image or capture a new picture using your camera.'
-        '</div>',
-        unsafe_allow_html=True
-    )
-
-    upload_tab, camera_tab = st.tabs(
-        ["📁 Upload Image", "📸 Camera Capture"]
-    )
-
-    with upload_tab:
-
-        uploaded = st.file_uploader(
-            "Choose your soil image",
-            type=["jpg", "jpeg", "png"]
-        )
-
-        if uploaded is not None:
-
-            image = Image.open(uploaded).convert("RGB")
-
-            st.image(
-                image,
-                caption="Uploaded Soil Image",
-                use_container_width=True
-            )
-
-            st.success("Image uploaded successfully.")
-
-    with camera_tab:
-
-        captured = st.camera_input("Capture Soil Image")
-
-        if captured is not None:
-
-            image = Image.open(captured).convert("RGB")
-
-            st.image(
-                image,
-                caption="Captured Soil Image",
-                use_container_width=True
-            )
-
-            st.success("Image captured successfully.")
-
-
-# ================= ABOUT PAGE =================
-elif page == "About Project":
-
-    st.title("About Smart Soil")
-
+# -------------------- NUMERIC ANALYSIS --------------------
+elif st.session_state.page == "Soil Values Analysis":
     st.markdown("""
-    <div class="hero">
-        <div class="hero-tag">OUR PROJECT</div>
-        <h1>Technology for<br>Smarter Agriculture</h1>
-        <p>
-        Smart Soil Analysis & Crop Recommendation System
-        combines soil information and machine learning
-        features to support informed farming decisions.
-        </p>
+    <div class="page-intro">
+      <h1>🌿 Soil Values Analysis</h1>
+      <p>Enter the soil and environmental parameters to receive a crop recommendation.</p>
     </div>
     """, unsafe_allow_html=True)
 
-    st.markdown(
-        '<div class="section-title">Project Overview</div>',
-        unsafe_allow_html=True
+    with st.container():
+        st.markdown('<div class="form-card">', unsafe_allow_html=True)
+        st.subheader("Soil & Environmental Parameters")
+
+        with st.form("soil_form"):
+            left, right = st.columns(2, gap="large")
+            with left:
+                nitrogen = st.number_input("Nitrogen (N)", min_value=0.0, value=90.0)
+                phosphorus = st.number_input("Phosphorus (P)", min_value=0.0, value=42.0)
+                potassium = st.number_input("Potassium (K)", min_value=0.0, value=43.0)
+                temperature = st.number_input("Temperature (°C)", value=20.8)
+            with right:
+                humidity = st.number_input("Humidity (%)", min_value=0.0, max_value=100.0, value=82.0)
+                ph = st.number_input("Soil pH", min_value=0.0, max_value=14.0, value=6.5)
+                rainfall = st.number_input("Rainfall (mm)", min_value=0.0, value=202.0)
+
+            submitted = st.form_submit_button("Get Crop Recommendation  →", use_container_width=True)
+        st.markdown('</div>', unsafe_allow_html=True)
+
+    if submitted:
+        if crop_model is None:
+            st.error("Crop model file not found. Check that crop_recommendation_model.pkl is in the same GitHub repository as app.py.")
+        else:
+            try:
+                values = np.array([[nitrogen, phosphorus, potassium, temperature, humidity, ph, rainfall]])
+                prediction = crop_model.predict(values)[0]
+                st.markdown(f"""
+                <div class="result-card">
+                  <div class="result-kicker">RECOMMENDED CROP</div>
+                  <div class="result-crop">🌱 {str(prediction).replace('_', ' ').title()}</div>
+                  <div style="color:#55745d;">Recommendation based on the seven soil parameters entered.</div>
+                </div>
+                """, unsafe_allow_html=True)
+
+                st.markdown("### Soil Analysis Summary")
+                summary = pd.DataFrame({
+                    "Parameter": ["Nitrogen (N)", "Phosphorus (P)", "Potassium (K)", "Temperature (°C)", "Humidity (%)", "Soil pH", "Rainfall (mm)"],
+                    "Value": [nitrogen, phosphorus, potassium, temperature, humidity, ph, rainfall]
+                })
+                st.dataframe(summary, use_container_width=True, hide_index=True)
+            except Exception as e:
+                st.error(f"Prediction could not be completed: {e}")
+
+
+# -------------------- IMAGE ANALYSIS --------------------
+elif st.session_state.page == "Soil Image Analysis":
+    st.markdown("""
+    <div class="page-intro">
+      <h1>📷 Soil Image Analysis</h1>
+      <p>Upload a soil photo or capture a new image using your device camera.</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    upload_tab, camera_tab = st.tabs(["📁 Upload Image", "📸 Capture Image"])
+    with upload_tab:
+        uploaded = st.file_uploader("Choose a soil image", type=["jpg", "jpeg", "png"])
+        if uploaded:
+            img = Image.open(uploaded).convert("RGB")
+            st.image(img, caption="Uploaded Soil Image", use_container_width=True)
+            st.success("Image uploaded successfully.")
+    with camera_tab:
+        captured = st.camera_input("Take a picture of your soil")
+        if captured:
+            img = Image.open(captured).convert("RGB")
+            st.image(img, caption="Captured Soil Image", use_container_width=True)
+            st.success("Image captured successfully.")
+
+    st.info("Soil texture prediction will appear here once the image classification model is connected and tested.")
+
+
+# -------------------- ABOUT --------------------
+elif st.session_state.page == "About Project":
+    st.markdown("""
+    <div class="page-intro">
+      <h1>🌱 About Smart Soil</h1>
+      <p>Technology for smarter and more informed agricultural decisions.</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.markdown("### Project Overview")
+    st.write(
+        "Smart Soil Analysis & Crop Recommendation System combines numerical soil "
+        "analysis for crop recommendation with an image-based soil texture analysis feature."
     )
 
-    st.write("""
-    This application provides numerical soil analysis
-    for crop recommendation and an image-based feature
-    for soil texture analysis.
-    """)
-
-    st.markdown(
-        '<div class="section-title">Technologies Used</div>',
-        unsafe_allow_html=True
-    )
-
-    t1, t2, t3 = st.columns(3)
-
-    technologies = [
-        (t1, "Python", "Application development"),
-        (t2, "Machine Learning", "Crop recommendation"),
-        (t3, "Streamlit", "Interactive web application")
-    ]
-
-    for column, name, description in technologies:
-        with column:
+    st.markdown("### Technologies Used")
+    a, b, c = st.columns(3)
+    for col, title, detail in [
+        (a, "Python", "Application development"),
+        (b, "Machine Learning", "Crop recommendation and soil image classification"),
+        (c, "Streamlit", "Interactive web application")
+    ]:
+        with col:
             st.markdown(f"""
             <div class="feature-card">
-                <h3>{name}</h3>
-                <p>{description}</p>
+              <div class="feature-icon">🌿</div>
+              <h3>{title}</h3>
+              <p>{detail}</p>
             </div>
             """, unsafe_allow_html=True)
