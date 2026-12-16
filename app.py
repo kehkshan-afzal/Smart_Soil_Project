@@ -93,12 +93,12 @@ header[data-testid="stHeader"] {{
     background: rgba(255,255,255,.10);
 }}
 .sidebar-bottom {{
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     margin-top: 20px;
     padding: 22px 8px 12px 8px;
-    background-image: radial-gradient(ellipse at 18% 75%, rgba(151,197,120,.18) 0 9%, transparent 10%), radial-gradient(ellipse at 82% 65%, rgba(151,197,120,.16) 0 10%, transparent 11%);
-    background-repeat: no-repeat;
-    background-size: 90px 58px, 100px 62px;
-    background-position: left bottom, right bottom;
+    background: transparent;
     text-align: center;
     border-top: 1px solid rgba(220,245,224,.24);
     color: #e3f1e4;
@@ -106,6 +106,39 @@ header[data-testid="stHeader"] {{
     font-style: italic;
     font-size: 16px;
     line-height: 1.45;
+}}
+.sidebar-bottom::before,
+.sidebar-bottom::after {{
+    content: "";
+    position: absolute;
+    z-index: -1;
+    bottom: -13px;
+    width: 112px;
+    height: 92px;
+    pointer-events: none;
+    opacity: .18;
+    background-repeat: no-repeat;
+}}
+.sidebar-bottom::before {{
+    left: -15px;
+    transform: rotate(-9deg);
+    background-image:
+      radial-gradient(ellipse 10px 25px at 23% 66%, #9fca83 96%, transparent 100%),
+      radial-gradient(ellipse 10px 25px at 42% 47%, #9fca83 96%, transparent 100%),
+      radial-gradient(ellipse 10px 25px at 61% 27%, #9fca83 96%, transparent 100%),
+      linear-gradient(58deg, transparent 48%, #9fca83 49% 51%, transparent 52%);
+}}
+.sidebar-bottom::after {{
+    right: -16px;
+    transform: scaleX(-1) rotate(-9deg);
+    background-image:
+      radial-gradient(ellipse 10px 25px at 23% 66%, #9fca83 96%, transparent 100%),
+      radial-gradient(ellipse 10px 25px at 42% 47%, #9fca83 96%, transparent 100%),
+      radial-gradient(ellipse 10px 25px at 61% 27%, #9fca83 96%, transparent 100%),
+      linear-gradient(58deg, transparent 48%, #9fca83 49% 51%, transparent 52%);
+}}
+.sidebar-bottom {{
+    text-shadow: 0 1px 5px rgba(3,35,23,.35);
 }}
 .topline {{
     display: flex;
