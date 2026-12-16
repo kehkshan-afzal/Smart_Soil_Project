@@ -92,7 +92,7 @@ header[data-testid="stHeader"] {{
 [data-testid="stSidebar"] [data-testid="stRadio"] label:hover {{
     background: rgba(255,255,255,.10);
 }}
-.sidebar-bottom {
+.sidebar-bottom {{
     position: relative;
     isolation: isolate;
     overflow: hidden;
@@ -108,9 +108,9 @@ header[data-testid="stHeader"] {{
     font-size: 16px;
     line-height: 1.45;
     text-shadow: 0 1px 5px rgba(3,35,23,.35);
-}
+}}
 .sidebar-bottom::before,
-.sidebar-bottom::after {
+.sidebar-bottom::after {{
     content: "";
     position: absolute;
     z-index: -1;
@@ -122,14 +122,14 @@ header[data-testid="stHeader"] {{
     background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjEwIj4KPGcgZmlsbD0iIzhmYmQ3OCIgc3Ryb2tlPSIjYzdlM2FkIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxwYXRoIGQ9Ik0xNiAyMDUgUTY1IDEzNSAxMjMgMzUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzliYzU4YSIgc3Ryb2tlLXdpZHRoPSI1Ii8+CjxwYXRoIGQ9Ik00MiAxNzIgQzUgMTYzIDEgMTMwIDEyIDEwMyBDNDMgMTExIDYxIDEzOSA0MiAxNzJaIi8+CjxwYXRoIGQ9Ik01OCAxNDggQzM1IDExMSA0OCA3OCA3NSA1OCBDOTQgOTEgODggMTI2IDU4IDE0OFoiLz4KPHBhdGggZD0iTTgzIDExMSBDNzEgNzYgOTEgNDUgMTI1IDMyIEMxMzcgNjcgMTE5IDk4IDgzIDExMVoiLz4KPHBhdGggZD0iTTM2IDE4MyBDNjEgMTUxIDk0IDE0NyAxMjEgMTYyIEMxMDAgMTkwIDY2IDIwMSAzNiAxODNaIi8+CjxwYXRoIGQ9Ik03NiAxMzMgQzEwMiAxMDEgMTM4IDEwMSAxNjIgMTIyIEMxMzggMTQ4IDEwNCAxNTQgNzYgMTMzWiIvPgo8cGF0aCBkPSJNMTEwIDgwIEMxMjggNDcgMTY0IDM5IDE5MiA1NyBDMTcyIDg2IDE0MCA5OCAxMTAgODBaIi8+CjxwYXRoIGQ9Ik0xMTggMTc0IEMxNDMgMTQzIDE3OCAxNDAgMjA1IDE2MCBDMTgyIDE4NyAxNDcgMTk0IDExOCAxNzRaIi8+CjwvZz48L3N2Zz4=");
     background-size: contain;
     background-repeat: no-repeat;
-}
-.sidebar-bottom::before {
+}}
+.sidebar-bottom::before {{
     left: -29px;
-}
-.sidebar-bottom::after {
+}}
+.sidebar-bottom::after {{
     right: -29px;
     transform: scaleX(-1);
-}
+}}
 .topline {{
     display: flex;
     justify-content: flex-end;
@@ -239,7 +239,7 @@ header[data-testid="stHeader"] {{
     position: relative;
     overflow: hidden;
 }}
-.method-card:before {
+.method-card:before {{
     content: "";
     position: absolute;
     width: 150px;
@@ -252,8 +252,8 @@ header[data-testid="stHeader"] {{
     opacity: .20;
     transform: rotate(-9deg);
     pointer-events: none;
-}
-.method-card:after {
+}}
+.method-card:after {{
     content: "";
     position: absolute;
     width: 138px;
@@ -266,7 +266,7 @@ header[data-testid="stHeader"] {{
     opacity: .17;
     transform: scaleX(-1) rotate(-8deg);
     pointer-events: none;
-}
+}}
 .method-icon {{
     width: 50px;
     height: 50px;
