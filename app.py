@@ -43,8 +43,9 @@ html, body, [class*="css"] {{
 }}
 .block-container {{
     max-width: 1600px;
-    padding: .15rem 2rem .65rem 2rem;
+    padding: .12rem 1.55rem .25rem 1.55rem;
 }}
+section.main [data-testid="stVerticalBlock"] {{ gap: .55rem; }}
 header[data-testid="stHeader"] {{
     background: transparent;
 }}
@@ -92,8 +93,12 @@ header[data-testid="stHeader"] {{
     background: rgba(255,255,255,.10);
 }}
 .sidebar-bottom {{
-    margin-top: 28px;
-    padding: 18px 8px 8px 8px;
+    margin-top: 20px;
+    padding: 22px 8px 12px 8px;
+    background-image: radial-gradient(ellipse at 18% 75%, rgba(151,197,120,.18) 0 9%, transparent 10%), radial-gradient(ellipse at 82% 65%, rgba(151,197,120,.16) 0 10%, transparent 11%);
+    background-repeat: no-repeat;
+    background-size: 90px 58px, 100px 62px;
+    background-position: left bottom, right bottom;
     text-align: center;
     border-top: 1px solid rgba(220,245,224,.24);
     color: #e3f1e4;
@@ -113,13 +118,13 @@ header[data-testid="stHeader"] {{
     min-height: 22px;
 }}
 .hero {{
-    min-height: 350px;
+    min-height: 258px;
     border-radius: 22px;
     overflow: hidden;
     display: flex;
     align-items: center;
-    padding: 30px 48px;
-    margin: 0 0 17px 0;
+    padding: 24px 42px;
+    margin: 0 0 10px 0;
     background-image:
       linear-gradient(90deg, rgba(4,48,31,.94) 0%,
       rgba(5,54,34,.80) 40%, rgba(5,54,34,.04) 100%),
@@ -130,7 +135,25 @@ header[data-testid="stHeader"] {{
 }}
 .hero-content {{
     max-width: 690px;
+    position: relative;
+    z-index: 2;
 }}
+.hero {{
+    position: relative;
+}}
+.hero:before, .hero:after {{
+    content: "";
+    position: absolute;
+    width: 88px;
+    height: 42px;
+    border-radius: 100% 0 100% 0;
+    background: linear-gradient(135deg, rgba(205,239,157,.38), rgba(54,139,73,.12));
+    border: 1px solid rgba(226,247,194,.22);
+    transform: rotate(-28deg);
+    pointer-events: none;
+}}
+.hero:before {{ top: 17px; right: 25px; }}
+.hero:after {{ bottom: 15px; right: 93px; transform: rotate(152deg); }}
 .hero-pill {{
     display: inline-flex;
     align-items: center;
@@ -170,24 +193,24 @@ header[data-testid="stHeader"] {{
     gap: 11px;
     color: #10452e;
     font-family: 'DM Sans', sans-serif;
-    font-size: 27px;
+    font-size: 23px;
     font-weight: 800;
-    margin: 3px 0 1px 0;
+    margin: 1px 0 0 0;
 }}
 .section-subtitle {{
     color: #52665a;
-    font-size: 14px;
-    margin: 0 0 11px 0;
+    font-size: 12px;
+    margin: 0 0 7px 0;
 }}
 .method-card {{
-    height: 150px;
+    height: 124px;
     background: #fff;
     border: 1px solid #e1eadc;
     border-radius: 17px;
-    padding: 17px 14px 12px 14px;
+    padding: 13px 12px 10px 12px;
     display: grid;
-    grid-template-columns: 76px minmax(0, 1fr);
-    column-gap: 12px;
+    grid-template-columns: 62px minmax(0, 1fr);
+    column-gap: 9px;
     align-items: start;
     box-shadow: 0 5px 14px rgba(18,65,39,.07);
     position: relative;
@@ -196,22 +219,34 @@ header[data-testid="stHeader"] {{
 .method-card:before {{
     content: "";
     position: absolute;
-    width: 125px;
-    height: 125px;
-    right: -38px;
-    bottom: -64px;
-    border-radius: 50%;
-    background: #edf7e9;
+    width: 102px;
+    height: 62px;
+    right: -18px;
+    bottom: -8px;
+    border-radius: 100% 0 100% 0;
+    background: linear-gradient(135deg, rgba(112,166,91,.22), rgba(213,235,194,.48));
+    transform: rotate(-24deg);
+}}
+.method-card:after {{
+    content: "";
+    position: absolute;
+    width: 70px;
+    height: 42px;
+    right: 25px;
+    bottom: -18px;
+    border-radius: 100% 0 100% 0;
+    background: rgba(143,190,117,.14);
+    transform: rotate(18deg);
 }}
 .method-icon {{
-    width: 58px;
-    height: 58px;
+    width: 50px;
+    height: 50px;
     border-radius: 50%;
     background: #e6f3dc;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 29px;
+    font-size: 25px;
     margin: 0;
     grid-column: 1;
     grid-row: 1 / span 2;
@@ -223,15 +258,15 @@ header[data-testid="stHeader"] {{
 }}
 .method-card h3 {{
     color: #123e2b;
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 800;
-    margin: 3px 0 7px 0;
+    margin: 2px 0 5px 0;
     line-height: 1.25;
 }}
 .method-card p {{
     color: #5e7065;
-    font-size: 12px;
-    line-height: 1.45;
+    font-size: 11px;
+    line-height: 1.35;
     margin: 0;
 }}
 .stButton > button {{
@@ -239,8 +274,8 @@ header[data-testid="stHeader"] {{
     color: white;
     border: none;
     border-radius: 25px;
-    min-height: 36px;
-    font-size: 12px;
+    min-height: 32px;
+    font-size: 11px;
     font-weight: 700;
     box-shadow: 0 3px 8px rgba(7,83,51,.12);
 }}
@@ -314,13 +349,13 @@ div[data-testid="stFileUploader"] {{
 footer {{visibility: hidden;}}
 @media (max-width: 900px) {{
     .block-container {{padding: .5rem 1rem 1rem 1rem;}}
-    .hero {{min-height: 290px; padding: 25px 24px;}}
+    .hero {{min-height: 235px; padding: 22px 24px;}}
     .hero h1 {{font-size: 34px;}}
-    .method-card {{height: auto; min-height: 145px; grid-template-columns: 62px minmax(0, 1fr);}}
+    .method-card {{height: auto; min-height: 124px; grid-template-columns: 58px minmax(0, 1fr);}}
     .method-icon {{width: 54px; height: 54px;}}
 }}
 @media (max-width: 650px) {{
-    .hero {{min-height: 260px; padding: 22px 18px;}}
+    .hero {{min-height: 220px; padding: 20px 18px;}}
     .hero h1 {{font-size: 30px;}}
     .method-card {{min-height: 130px;}}
 }}
