@@ -23,7 +23,7 @@ hero_background = f'url("data:image/png;base64,{hero_image}")'
 # ---------------- DESIGN / CSS ----------------
 st.markdown(f"""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,1,0&display=swap');
 
 :root {{
     --forest: #073b29;
@@ -63,14 +63,47 @@ header[data-testid="stHeader"] {{
     border-color: rgba(220,245,224,.24);
     margin: 1.1rem 0;
 }}
+
+[data-testid="stSidebar"] .stButton {{
+    margin: 2px 0;
+}}
+[data-testid="stSidebar"] .stButton > button {{
+    width: 100%;
+    min-height: 38px;
+    height: 38px;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 0 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: none;
+    background: transparent;
+    color: #f5fbf4;
+    border: 1px solid transparent;
+}}
+[data-testid="stSidebar"] .stButton > button:hover {{
+    background: rgba(255,255,255,.10);
+    color: #ffffff;
+    border-color: transparent;
+}}
+[data-testid="stSidebar"] .stButton > button[kind="primary"] {{
+    background: #176744;
+    color: #ffffff;
+    border: 1px solid rgba(255,255,255,.10);
+}}
+[data-testid="stSidebar"] .stButton > button [data-testid="stMarkdownContainer"] p {{
+    font-size: 13px;
+    margin: 0;
+}}
+[data-testid="stSidebar"] [data-testid="stIconMaterial"] {{
+    font-size: 19px !important;
+}}
 .brand {{
     text-align: center;
     padding: 8px 0 12px 0;
 }}
-.brand-mark {{
-    font-size: 48px;
-    line-height: 1.1;
-}}
+.brand-mark {{ display: none; }}
 .brand-title {{
     color: white;
     font-family: 'DM Sans', sans-serif;
@@ -84,43 +117,13 @@ header[data-testid="stHeader"] {{
     font-size: 14px;
     margin-top: 5px;
 }}
-[data-testid="stSidebar"] [data-testid="stRadio"] label {{
-    padding: 9px 11px;
-    border-radius: 11px;
-    font-weight: 600;
-}}
-[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {{
-    background: rgba(255,255,255,.10);
-}}
-[data-testid="stSidebar"] .stButton > button {{
-    width: 100%;
-    min-height: 43px;
-    text-align: left;
-    justify-content: flex-start;
-    padding: 0.55rem 0.8rem;
-    margin: 0.12rem 0;
-    border-radius: 10px;
-    background: transparent;
-    color: #f5fbf4;
-    border: 1px solid transparent;
-    box-shadow: none;
-    font-size: 14px;
-    font-weight: 600;
-}}
-[data-testid="stSidebar"] .stButton > button:hover {{
-    background: rgba(255,255,255,.09);
-    border-color: rgba(255,255,255,.12);
-    color: #ffffff;
-}}
-[data-testid="stSidebar"] .stButton > button[kind="primary"] {{
-    background: #176b49;
-    border-color: rgba(255,255,255,.08);
-    color: #ffffff;
-}}
 .sidebar-bottom {{
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     margin-top: 20px;
     padding: 22px 8px 12px 8px;
-    min-height: 112px;
+    min-height: 118px;
     background: transparent;
     text-align: center;
     border-top: 1px solid rgba(220,245,224,.24);
@@ -129,7 +132,6 @@ header[data-testid="stHeader"] {{
     font-style: italic;
     font-size: 16px;
     line-height: 1.45;
-    text-shadow: 0 1px 5px rgba(3,35,23,.35);
 }}
 .topline {{
     display: flex;
@@ -236,9 +238,23 @@ header[data-testid="stHeader"] {{
     align-items: center;
     justify-content: center;
     font-size: 25px;
+    color: #14583a;
     margin: 0;
     grid-column: 1;
     grid-row: 1 / span 2;
+}}
+
+.material-symbols-rounded {{
+    font-family: 'Material Symbols Rounded';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 25px;
+    line-height: 1;
+    display: inline-block;
+    white-space: nowrap;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
 }}
 .method-copy {{
     grid-column: 2;
@@ -499,28 +515,27 @@ with st.sidebar:
     <hr>
     """, unsafe_allow_html=True)
 
-    # Icon-led navigation without radio circles.
-    navigation_items = [
-        ("Home", "⌂"),
-        ("About Project", "ⓘ"),
-        ("Soil Values Analysis", "♧"),
-        ("Soil Image Analysis", "▧"),
-        ("Camera Capture", "▣"),
+    pages = [
+        ("Home", ":material/home:"),
+        ("About Project", ":material/info:"),
+        ("Soil Values Analysis", ":material/science:"),
+        ("Soil Image Analysis", ":material/photo_camera:"),
+        ("Camera Capture", ":material/photo_camera_front:"),
     ]
-    for page_name, page_icon in navigation_items:
-        is_active = st.session_state.active_page == page_name
-        st.button(
-            f"{page_icon}   {page_name}",
+    for page_name, page_icon in pages:
+        if st.button(
+            page_name,
             key=f"nav_{page_name.lower().replace(' ', '_')}",
-            on_click=go_to,
-            args=(page_name,),
+            icon=page_icon,
+            type="primary" if st.session_state.active_page == page_name else "secondary",
             use_container_width=True,
-            type="primary" if is_active else "secondary",
-        )
+        ):
+            st.session_state.active_page = page_name
+            st.rerun()
 
     st.markdown("""
     <div class="sidebar-bottom">
-      🌱<br>Smarter Soil.<br>Better Farming.
+      Smarter Soil.<br>Better Farming.
     </div>
     """, unsafe_allow_html=True)
 
@@ -528,15 +543,15 @@ with st.sidebar:
 # ---------------- HOME PAGE ----------------
 if st.session_state.active_page == "Home":
     st.markdown("""
-    <div class="topline">🌿 &nbsp; Smart Soil &nbsp; | &nbsp; Agriculture Intelligence</div>
+    <div class="topline">Smart Soil &nbsp; | &nbsp; Agriculture Intelligence</div>
     <div class="hero">
       <div class="hero-content">
-        <div class="hero-pill">🌱 &nbsp; SMART AGRICULTURE PLATFORM</div>
+        <div class="hero-pill">SMART AGRICULTURE PLATFORM</div>
         <h1>Smart Soil Analysis &<br><span>Crop Recommendation</span></h1>
         <p>Analyze your soil using soil values or a soil image and explore crop recommendations.</p>
       </div>
     </div>
-    <div class="section-title">🍃 &nbsp; Explore Our Features</div>
+    <div class="section-title">Explore Our Features</div>
     <div class="section-subtitle">Choose an analysis method to explore your soil information.</div>
     """, unsafe_allow_html=True)
 
@@ -546,7 +561,7 @@ if st.session_state.active_page == "Home":
     with col1:
         st.markdown("""
         <div class="method-card">
-          <div class="method-icon">🌱</div>
+          <div class="method-icon"><span class="material-symbols-rounded">science</span></div>
           <div class="method-copy">
             <h3>Soil Values Analysis</h3>
             <p>Enter nitrogen, phosphorus, potassium and environmental values to get a crop recommendation.</p>
@@ -559,7 +574,7 @@ if st.session_state.active_page == "Home":
     with col2:
         st.markdown("""
         <div class="method-card">
-          <div class="method-icon">🖼️</div>
+          <div class="method-icon"><span class="material-symbols-rounded">photo_library</span></div>
           <div class="method-copy">
             <h3>Upload Soil Image</h3>
             <p>Select a soil photo from your device for soil texture analysis.</p>
@@ -572,7 +587,7 @@ if st.session_state.active_page == "Home":
     with col3:
         st.markdown("""
         <div class="method-card">
-          <div class="method-icon">📸</div>
+          <div class="method-icon"><span class="material-symbols-rounded">photo_camera</span></div>
           <div class="method-copy">
             <h3>Capture Soil Image</h3>
             <p>Take a soil photo directly using your device camera.</p>
