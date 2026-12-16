@@ -92,21 +92,35 @@ header[data-testid="stHeader"] {{
 [data-testid="stSidebar"] [data-testid="stRadio"] label:hover {{
     background: rgba(255,255,255,.10);
 }}
-[data-testid="stSidebar"] [data-testid="stRadio"] label p {{
+[data-testid="stSidebar"] .stButton > button {{
+    width: 100%;
+    min-height: 43px;
+    text-align: left;
+    justify-content: flex-start;
+    padding: 0.55rem 0.8rem;
+    margin: 0.12rem 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #f5fbf4;
+    border: 1px solid transparent;
+    box-shadow: none;
     font-size: 14px;
     font-weight: 600;
-    letter-spacing: .1px;
 }}
-[data-testid="stSidebar"] [data-testid="stRadio"] label [data-testid="stMarkdownContainer"] {{
-    padding-left: 2px;
+[data-testid="stSidebar"] .stButton > button:hover {{
+    background: rgba(255,255,255,.09);
+    border-color: rgba(255,255,255,.12);
+    color: #ffffff;
+}}
+[data-testid="stSidebar"] .stButton > button[kind="primary"] {{
+    background: #176b49;
+    border-color: rgba(255,255,255,.08);
+    color: #ffffff;
 }}
 .sidebar-bottom {{
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
     margin-top: 20px;
     padding: 22px 8px 12px 8px;
-    min-height: 118px;
+    min-height: 112px;
     background: transparent;
     text-align: center;
     border-top: 1px solid rgba(220,245,224,.24);
@@ -115,18 +129,7 @@ header[data-testid="stHeader"] {{
     font-style: italic;
     font-size: 16px;
     line-height: 1.45;
-}}
-.sidebar-bottom::before {{
-    content: "";
-    position: absolute;
-    z-index: -1;
-    left: -42px;
-    bottom: -45px;
-    width: 190px;
-    height: 180px;
-    pointer-events: none;
-    opacity: .23;
-    background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNjAgMjIwIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiM4ZmJmOTEiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMTUgMjEwIEM3NSAxNjAgMTIwIDEwMCAyMDUgMTgiLz48cGF0aCBkPSJNNTggMTc1IEMzNSAxNDUgMjQgMTE4IDMwIDg4IEM2MiAxMDUgNzcgMTMzIDcwIDE2MyIvPjxwYXRoIGQ9Ik05MSAxNDUgQzc3IDExMiA4MCA4MiA5OSA1NCBDMTIxIDgzIDEyMSAxMTQgMTAzIDEzOSIvPjxwYXRoIGQ9Ik0xMjcgMTExIEMxMjMgNzcgMTM3IDQ4IDE2NSAyOSBDMTc5IDYxIDE2NyA5MSAxNDAgMTA5Ii8+PHBhdGggZD0iTTE1OCA3OCBDMTY3IDQ4IDE5NCAyOSAyMjYgMjYgQzIyNCA2MCAyMDIgODIgMTY5IDg1Ii8+PHBhdGggZD0iTTM5IDE5MCBDNzAgMTkwIDk0IDIwMiAxMDkgMjI2Ii8+PC9nPjxnIGZpbGw9IiM2ZmFlNzkiIG9wYWNpdHk9Ii43OCI+PHBhdGggZD0iTTMwIDg4IEM1IDU4IDkgMjggMzAgOCBDNTYgMzYgNTggNjUgMzAgODhaIi8+PHBhdGggZD0iTTk5IDU0IEM4NiAyMiAxMDAgMCAxMjcgLTEwIEMxNDMgMjEgMTMyIDQzIDk5IDU0WiIvPjxwYXRoIGQ9Ik0xNjUgMjkgQzE2NCAwIDE4OCAtMTcgMjE3IC0xNyBDMjE4IDEzIDE5NyAzMyAxNjUgMjlaIi8+PHBhdGggZD0iTTcwIDE2MyBDMzkgMTUxIDI3IDEyOCAzMCA5OSBDNjEgMTExIDc3IDEzNiA3MCAxNjNaIi8+PC9nPjwvc3ZnPg==") center / contain no-repeat;
+    text-shadow: 0 1px 5px rgba(3,35,23,.35);
 }}
 .topline {{
     display: flex;
@@ -162,19 +165,6 @@ header[data-testid="stHeader"] {{
 .hero {{
     position: relative;
 }}
-.hero:before, .hero:after {{
-    content: "";
-    position: absolute;
-    width: 88px;
-    height: 42px;
-    border-radius: 100% 0 100% 0;
-    background: linear-gradient(135deg, rgba(205,239,157,.38), rgba(54,139,73,.12));
-    border: 1px solid rgba(226,247,194,.22);
-    transform: rotate(-28deg);
-    pointer-events: none;
-}}
-.hero:before {{ top: 17px; right: 25px; }}
-.hero:after {{ bottom: 15px; right: 93px; transform: rotate(152deg); }}
 .hero-pill {{
     display: inline-flex;
     align-items: center;
@@ -236,17 +226,6 @@ header[data-testid="stHeader"] {{
     box-shadow: 0 5px 14px rgba(18,65,39,.07);
     position: relative;
     overflow: hidden;
-}}
-.method-card:before {{
-    content: "";
-    position: absolute;
-    right: -22px;
-    bottom: -62px;
-    width: 150px;
-    height: 138px;
-    opacity: .13;
-    pointer-events: none;
-    background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNjAgMjIwIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiM4ZmJmOTEiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMTUgMjEwIEM3NSAxNjAgMTIwIDEwMCAyMDUgMTgiLz48cGF0aCBkPSJNNTggMTc1IEMzNSAxNDUgMjQgMTE4IDMwIDg4IEM2MiAxMDUgNzcgMTMzIDcwIDE2MyIvPjxwYXRoIGQ9Ik05MSAxNDUgQzc3IDExMiA4MCA4MiA5OSA1NCBDMTIxIDgzIDEyMSAxMTQgMTAzIDEzOSIvPjxwYXRoIGQ9Ik0xMjcgMTExIEMxMjMgNzcgMTM3IDQ4IDE2NSAyOSBDMTc5IDYxIDE2NyA5MSAxNDAgMTA5Ii8+PHBhdGggZD0iTTE1OCA3OCBDMTY3IDQ4IDE5NCAyOSAyMjYgMjYgQzIyNCA2MCAyMDIgODIgMTY5IDg1Ii8+PHBhdGggZD0iTTM5IDE5MCBDNzAgMTkwIDk0IDIwMiAxMDkgMjI2Ii8+PC9nPjxnIGZpbGw9IiM2ZmFlNzkiIG9wYWNpdHk9Ii43OCI+PHBhdGggZD0iTTMwIDg4IEM1IDU4IDkgMjggMzAgOCBDNTYgMzYgNTggNjUgMzAgODhaIi8+PHBhdGggZD0iTTk5IDU0IEM4NiAyMiAxMDAgMCAxMjcgLTEwIEMxNDMgMjEgMTMyIDQzIDk5IDU0WiIvPjxwYXRoIGQ9Ik0xNjUgMjkgQzE2NCAwIDE4OCAtMTcgMjE3IC0xNyBDMjE4IDEzIDE5NyAzMyAxNjUgMjlaIi8+PHBhdGggZD0iTTcwIDE2MyBDMzkgMTUxIDI3IDEyOCAzMCA5OSBDNjEgMTExIDc3IDEzNiA3MCAxNjNaIi8+PC9nPjwvc3ZnPg==") center / contain no-repeat;
 }}
 .method-icon {{
     width: 50px;
@@ -520,21 +499,24 @@ with st.sidebar:
     <hr>
     """, unsafe_allow_html=True)
 
-    pages = ["Home", "About Project", "Soil Values Analysis", "Soil Image Analysis", "Camera Capture"]
-    nav_icons = {
-        "Home": "⌂",
-        "About Project": "ⓘ",
-        "Soil Values Analysis": "♧",
-        "Soil Image Analysis": "▧",
-        "Camera Capture": "◎",
-    }
-    st.radio(
-        "Navigation",
-        pages,
-        format_func=lambda page: f"{nav_icons[page]}   {page}",
-        key="active_page",
-        label_visibility="collapsed"
-    )
+    # Icon-led navigation without radio circles.
+    navigation_items = [
+        ("Home", "⌂"),
+        ("About Project", "ⓘ"),
+        ("Soil Values Analysis", "♧"),
+        ("Soil Image Analysis", "▧"),
+        ("Camera Capture", "▣"),
+    ]
+    for page_name, page_icon in navigation_items:
+        is_active = st.session_state.active_page == page_name
+        st.button(
+            f"{page_icon}   {page_name}",
+            key=f"nav_{page_name.lower().replace(' ', '_')}",
+            on_click=go_to,
+            args=(page_name,),
+            use_container_width=True,
+            type="primary" if is_active else "secondary",
+        )
 
     st.markdown("""
     <div class="sidebar-bottom">
