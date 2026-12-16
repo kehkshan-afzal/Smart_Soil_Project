@@ -130,7 +130,7 @@ header[data-testid="stHeader"] {{
     font-size: 16px;
     margin-top: 6px;
 }}
-.sidebar-bottom {
+.sidebar-bottom {{
     position: relative;
     isolation: isolate;
     overflow: hidden;
@@ -145,8 +145,8 @@ header[data-testid="stHeader"] {{
     font-style: italic;
     font-size: 16px;
     line-height: 1.45;
-}
-.sidebar-bottom::before {
+}}
+.sidebar-bottom::before {{
     content: "";
     position: absolute;
     z-index: -1;
@@ -159,8 +159,8 @@ header[data-testid="stHeader"] {{
     background-size: contain;
     opacity: .55;
     transform: rotate(-8deg);
-}
-.sidebar-bottom::after {
+}}
+.sidebar-bottom::after {{
     content: "❧";
     position: absolute;
     bottom: 4px;
@@ -168,7 +168,7 @@ header[data-testid="stHeader"] {{
     transform: translateX(-50%);
     color: #3c9a68;
     font-size: 28px;
-}
+}}
 .topline {{
     display: flex;
     justify-content: flex-end;
@@ -200,10 +200,10 @@ header[data-testid="stHeader"] {{
     position: relative;
     z-index: 2;
 }}
-.hero {
+.hero {{
     position: relative;
-}
-.hero::before {
+}}
+.hero::before {{
     content: "";
     position: absolute;
     left: -22px;
@@ -216,7 +216,7 @@ header[data-testid="stHeader"] {{
     opacity: .48;
     z-index: 1;
     pointer-events: none;
-}
+}}
 .hero-pill {{
     display: inline-flex;
     align-items: center;
