@@ -92,13 +92,21 @@ header[data-testid="stHeader"] {{
 [data-testid="stSidebar"] [data-testid="stRadio"] label:hover {{
     background: rgba(255,255,255,.10);
 }}
-.sidebar-bottom {{
+[data-testid="stSidebar"] [data-testid="stRadio"] label p {{
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .1px;
+}}
+[data-testid="stSidebar"] [data-testid="stRadio"] label [data-testid="stMarkdownContainer"] {{
+    padding-left: 2px;
+}}
+.sidebar-bottom {
     position: relative;
     isolation: isolate;
     overflow: hidden;
     margin-top: 20px;
     padding: 22px 8px 12px 8px;
-    min-height: 112px;
+    min-height: 118px;
     background: transparent;
     text-align: center;
     border-top: 1px solid rgba(220,245,224,.24);
@@ -107,29 +115,19 @@ header[data-testid="stHeader"] {{
     font-style: italic;
     font-size: 16px;
     line-height: 1.45;
-    text-shadow: 0 1px 5px rgba(3,35,23,.35);
-}}
-.sidebar-bottom::before,
-.sidebar-bottom::after {{
+}
+.sidebar-bottom::before {
     content: "";
     position: absolute;
     z-index: -1;
-    bottom: -34px;
-    width: 238px;
-    height: 238px;
+    left: -42px;
+    bottom: -45px;
+    width: 190px;
+    height: 180px;
     pointer-events: none;
-    opacity: .30;
-    background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMzAwIj4KPGcgZmlsbD0iIzc1YTk1YiIgc3Ryb2tlPSIjNzVhOTViIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8cGF0aCBkPSJNMjIgMzAwIEM1NCAyNDIgODIgMTgxIDEyMSAxMTkiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNyIvPgo8cGF0aCBkPSJNNzUgMzAwIEMxMDQgMjQwIDEzMiAxODUgMTczIDEyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI2Ii8+CjxwYXRoIGQ9Ik0xNDAgMzAwIEMxNjMgMjQ1IDE5NyAxOTggMjQyIDE1NyIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI2Ii8+CjxwYXRoIGQ9Ik01NSAyNDYgQzQgMjM2IC05IDE5NyAxMCAxNTggQzUzIDE2OCA3OSAyMDQgNTUgMjQ2WiIvPgo8cGF0aCBkPSJNOTEgMjExIEM0NiAxODQgNDcgMTM2IDc5IDEwNSBDMTE3IDEzNSAxMjQgMTc4IDkxIDIxMVoiLz4KPHBhdGggZD0iTTExOSAxNzQgQzgxIDEzNSA5MSA4NyAxMzEgNTkgQzE2NCA5OSAxNTkgMTQ1IDExOSAxNzRaIi8+CjxwYXRoIGQ9Ik0xNTMgMjMyIEMxMTMgMjAxIDExOCAxNTcgMTUxIDEyNiBDMTg4IDE1NyAxODkgMjA0IDE1MyAyMzJaIi8+CjxwYXRoIGQ9Ik0xOTAgMTk1IEMxNjIgMTUxIDE4MSAxMTEgMjI1IDkyIEMyNDkgMTM0IDIzNSAxNzcgMTkwIDE5NVoiLz4KPHBhdGggZD0iTTIyNSAyNTMgQzE5MyAyMTYgMjA5IDE3NyAyNTAgMTU3IEMyNzggMTk2IDI2NiAyMzYgMjI1IDI1M1oiLz4KPHBhdGggZD0iTTMxIDI4NyBDMSAyNjMgLTEgMjMxIDE3IDIwOCBDNDggMjMyIDUzIDI2NCAzMSAyODdaIi8+CjwvZz4KPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYjRkNjlhIiBzdHJva2Utd2lkdGg9IjIuMiIgb3BhY2l0eT0iLjY1IiBzdHJva2UtbGluZWNhcD0icm91bmQiPgo8cGF0aCBkPSJNMjIgMzAwIFE0OCAyMzggMTIxIDExOSBNNTUgMjQ2IFEzNyAyMDkgMTAgMTU4IE05MSAyMTEgUTkxIDE2NCA3OSAxMDUgTTExOSAxNzQgUTEyMiAxMTkgMTMxIDU5IE0xNTMgMjMyIFExNTcgMTc5IDE1MSAxMjYgTTE5MCAxOTUgUTIwMyAxNDMgMjI1IDkyIE0yMjUgMjUzIFEyMzUgMjAzIDI1MCAxNTciLz4KPC9nPjwvc3ZnPg==");
-    background-size: contain;
-    background-repeat: no-repeat;
-}}
-.sidebar-bottom::before {{
-    left: -48px;
-}}
-.sidebar-bottom::after {{
-    right: -48px;
-    transform: scaleX(-1);
-}}
+    opacity: .23;
+    background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNjAgMjIwIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiM4ZmJmOTEiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMTUgMjEwIEM3NSAxNjAgMTIwIDEwMCAyMDUgMTgiLz48cGF0aCBkPSJNNTggMTc1IEMzNSAxNDUgMjQgMTE4IDMwIDg4IEM2MiAxMDUgNzcgMTMzIDcwIDE2MyIvPjxwYXRoIGQ9Ik05MSAxNDUgQzc3IDExMiA4MCA4MiA5OSA1NCBDMTIxIDgzIDEyMSAxMTQgMTAzIDEzOSIvPjxwYXRoIGQ9Ik0xMjcgMTExIEMxMjMgNzcgMTM3IDQ4IDE2NSAyOSBDMTc5IDYxIDE2NyA5MSAxNDAgMTA5Ii8+PHBhdGggZD0iTTE1OCA3OCBDMTY3IDQ4IDE5NCAyOSAyMjYgMjYgQzIyNCA2MCAyMDIgODIgMTY5IDg1Ii8+PHBhdGggZD0iTTM5IDE5MCBDNzAgMTkwIDk0IDIwMiAxMDkgMjI2Ii8+PC9nPjxnIGZpbGw9IiM2ZmFlNzkiIG9wYWNpdHk9Ii43OCI+PHBhdGggZD0iTTMwIDg4IEM1IDU4IDkgMjggMzAgOCBDNTYgMzYgNTggNjUgMzAgODhaIi8+PHBhdGggZD0iTTk5IDU0IEM4NiAyMiAxMDAgMCAxMjcgLTEwIEMxNDMgMjEgMTMyIDQzIDk5IDU0WiIvPjxwYXRoIGQ9Ik0xNjUgMjkgQzE2NCAwIDE4OCAtMTcgMjE3IC0xNyBDMjE4IDEzIDE5NyAzMyAxNjUgMjlaIi8+PHBhdGggZD0iTTcwIDE2MyBDMzkgMTUxIDI3IDEyOCAzMCA5OSBDNjEgMTExIDc3IDEzNiA3MCAxNjNaIi8+PC9nPjwvc3ZnPg==") center / contain no-repeat;
+}
 .topline {{
     display: flex;
     justify-content: flex-end;
@@ -239,34 +237,17 @@ header[data-testid="stHeader"] {{
     position: relative;
     overflow: hidden;
 }}
-.method-card:before {{
+.method-card:before {
     content: "";
     position: absolute;
-    width: 190px;
-    height: 170px;
-    left: -30px;
-    bottom: -58px;
-    background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMzAwIj4KPGcgZmlsbD0iIzc1YTk1YiIgc3Ryb2tlPSIjNzVhOTViIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8cGF0aCBkPSJNMjIgMzAwIEM1NCAyNDIgODIgMTgxIDEyMSAxMTkiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNyIvPgo8cGF0aCBkPSJNNzUgMzAwIEMxMDQgMjQwIDEzMiAxODUgMTczIDEyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI2Ii8+CjxwYXRoIGQ9Ik0xNDAgMzAwIEMxNjMgMjQ1IDE5NyAxOTggMjQyIDE1NyIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI2Ii8+CjxwYXRoIGQ9Ik01NSAyNDYgQzQgMjM2IC05IDE5NyAxMCAxNTggQzUzIDE2OCA3OSAyMDQgNTUgMjQ2WiIvPgo8cGF0aCBkPSJNOTEgMjExIEM0NiAxODQgNDcgMTM2IDc5IDEwNSBDMTE3IDEzNSAxMjQgMTc4IDkxIDIxMVoiLz4KPHBhdGggZD0iTTExOSAxNzQgQzgxIDEzNSA5MSA4NyAxMzEgNTkgQzE2NCA5OSAxNTkgMTQ1IDExOSAxNzRaIi8+CjxwYXRoIGQ9Ik0xNTMgMjMyIEMxMTMgMjAxIDExOCAxNTcgMTUxIDEyNiBDMTg4IDE1NyAxODkgMjA0IDE1MyAyMzJaIi8+CjxwYXRoIGQ9Ik0xOTAgMTk1IEMxNjIgMTUxIDE4MSAxMTEgMjI1IDkyIEMyNDkgMTM0IDIzNSAxNzcgMTkwIDE5NVoiLz4KPHBhdGggZD0iTTIyNSAyNTMgQzE5MyAyMTYgMjA5IDE3NyAyNTAgMTU3IEMyNzggMTk2IDI2NiAyMzYgMjI1IDI1M1oiLz4KPHBhdGggZD0iTTMxIDI4NyBDMSAyNjMgLTEgMjMxIDE3IDIwOCBDNDggMjMyIDUzIDI2NCAzMSAyODdaIi8+CjwvZz4KPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYjRkNjlhIiBzdHJva2Utd2lkdGg9IjIuMiIgb3BhY2l0eT0iLjY1IiBzdHJva2UtbGluZWNhcD0icm91bmQiPgo8cGF0aCBkPSJNMjIgMzAwIFE0OCAyMzggMTIxIDExOSBNNTUgMjQ2IFEzNyAyMDkgMTAgMTU4IE05MSAyMTEgUTkxIDE2NCA3OSAxMDUgTTExOSAxNzQgUTEyMiAxMTkgMTMxIDU5IE0xNTMgMjMyIFExNTcgMTc5IDE1MSAxMjYgTTE5MCAxOTUgUTIwMyAxNDMgMjI1IDkyIE0yMjUgMjUzIFEyMzUgMjAzIDI1MCAxNTciLz4KPC9nPjwvc3ZnPg==");
-    background-size: contain;
-    background-repeat: no-repeat;
-    opacity: .38;
-    transform: rotate(-5deg);
+    right: -22px;
+    bottom: -62px;
+    width: 150px;
+    height: 138px;
+    opacity: .13;
     pointer-events: none;
-}}
-.method-card:after {{
-    content: "";
-    position: absolute;
-    width: 180px;
-    height: 160px;
-    right: -42px;
-    bottom: -56px;
-    background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMjUwIj4KPGcgZmlsbD0iI2NjZWJkMCIgc3Ryb2tlPSIjY2NlYmQwIiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxwYXRoIGQ9Ik01IDI1MCBRNTQgMTkwIDEyNiAxNDUiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNSIvPgo8cGF0aCBkPSJNNjYgMjUwIFExMTkgMTk0IDE5NSAxNTEiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNSIvPgo8cGF0aCBkPSJNNSAyMjkgQy0yIDE5NCAxNiAxNjkgNDkgMTU3IEM2NiAxOTAgNDkgMjE4IDUgMjI5WiIvPgo8cGF0aCBkPSJNNDMgMjAxIEMyMyAxNjIgNDAgMTI5IDc5IDExNCBDOTkgMTUxIDgyIDE4NiA0MyAyMDFaIi8+CjxwYXRoIGQ9Ik04MyAxNzQgQzY4IDEzMCA5MiA5OSAxMzQgOTEgQzE0NiAxMzIgMTIzIDE2NCA4MyAxNzRaIi8+CjxwYXRoIGQ9Ik0xMTcgMjI0IEM5MyAxODggMTA5IDE1NCAxNDggMTM3IEMxNzEgMTczIDE1NSAyMTAgMTE3IDIyNFoiLz4KPHBhdGggZD0iTTE2NyAxODggQzE1MyAxNDYgMTc4IDExNiAyMjAgMTEwIEMyMzMgMTUxIDIwOSAxODEgMTY3IDE4OFoiLz4KPHBhdGggZD0iTTIxMSAyMzUgQzE4OCAyMDEgMjAzIDE3MCAyNDAgMTUzIEMyNjMgMTg4IDI0OSAyMjIgMjExIDIzNVoiLz4KPHBhdGggZD0iTTI1OCAyNTAgQzI0NSAyMTMgMjY0IDE4NCAzMDAgMTc0IEMzMTUgMjExIDI5NCAyMzkgMjU4IDI1MFoiLz4KPC9nPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNhOWQ5YjIiIHN0cm9rZS13aWR0aD0iMS42IiBvcGFjaXR5PSIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KPHBhdGggZD0iTTUgMjUwIFE1NCAxOTAgMTI2IDE0NSBNNSAyMjkgUTIyIDE5MSA0OSAxNTcgTTQzIDIwMSBRNTggMTUzIDc5IDExNCBNODMgMTc0IFExMTEgMTI5IDEzNCA5MSBNMTE3IDIyNCBRMTI5IDE3NyAxNDggMTM3IE0xNjcgMTg4IFExOTQgMTQ1IDIyMCAxMTAgTTIxMSAyMzUgUTIyNiAxOTAgMjQwIDE1MyIvPgo8L2c+PC9zdmc+");
-    background-size: contain;
-    background-repeat: no-repeat;
-    opacity: .34;
-    transform: scaleX(-1) rotate(-5deg);
-    pointer-events: none;
-}}
+    background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNjAgMjIwIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiM4ZmJmOTEiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMTUgMjEwIEM3NSAxNjAgMTIwIDEwMCAyMDUgMTgiLz48cGF0aCBkPSJNNTggMTc1IEMzNSAxNDUgMjQgMTE4IDMwIDg4IEM2MiAxMDUgNzcgMTMzIDcwIDE2MyIvPjxwYXRoIGQ9Ik05MSAxNDUgQzc3IDExMiA4MCA4MiA5OSA1NCBDMTIxIDgzIDEyMSAxMTQgMTAzIDEzOSIvPjxwYXRoIGQ9Ik0xMjcgMTExIEMxMjMgNzcgMTM3IDQ4IDE2NSAyOSBDMTc5IDYxIDE2NyA5MSAxNDAgMTA5Ii8+PHBhdGggZD0iTTE1OCA3OCBDMTY3IDQ4IDE5NCAyOSAyMjYgMjYgQzIyNCA2MCAyMDIgODIgMTY5IDg1Ii8+PHBhdGggZD0iTTM5IDE5MCBDNzAgMTkwIDk0IDIwMiAxMDkgMjI2Ii8+PC9nPjxnIGZpbGw9IiM2ZmFlNzkiIG9wYWNpdHk9Ii43OCI+PHBhdGggZD0iTTMwIDg4IEM1IDU4IDkgMjggMzAgOCBDNTYgMzYgNTggNjUgMzAgODhaIi8+PHBhdGggZD0iTTk5IDU0IEM4NiAyMiAxMDAgMCAxMjcgLTEwIEMxNDMgMjEgMTMyIDQzIDk5IDU0WiIvPjxwYXRoIGQ9Ik0xNjUgMjkgQzE2NCAwIDE4OCAtMTcgMjE3IC0xNyBDMjE4IDEzIDE5NyAzMyAxNjUgMjlaIi8+PHBhdGggZD0iTTcwIDE2MyBDMzkgMTUxIDI3IDEyOCAzMCA5OSBDNjEgMTExIDc3IDEzNiA3MCAxNjNaIi8+PC9nPjwvc3ZnPg==") center / contain no-repeat;
+}
 .method-icon {{
     width: 50px;
     height: 50px;
@@ -279,11 +260,6 @@ header[data-testid="stHeader"] {{
     margin: 0;
     grid-column: 1;
     grid-row: 1 / span 2;
-}}
-.method-icon svg {{
-    width: 34px;
-    height: 34px;
-    display: block;
 }}
 .method-copy {{
     grid-column: 2;
@@ -545,9 +521,17 @@ with st.sidebar:
     """, unsafe_allow_html=True)
 
     pages = ["Home", "About Project", "Soil Values Analysis", "Soil Image Analysis", "Camera Capture"]
+    nav_icons = {
+        "Home": "⌂",
+        "About Project": "ⓘ",
+        "Soil Values Analysis": "♧",
+        "Soil Image Analysis": "▧",
+        "Camera Capture": "◎",
+    }
     st.radio(
         "Navigation",
         pages,
+        format_func=lambda page: f"{nav_icons[page]}   {page}",
         key="active_page",
         label_visibility="collapsed"
     )
@@ -580,9 +564,7 @@ if st.session_state.active_page == "Home":
     with col1:
         st.markdown("""
         <div class="method-card">
-          <div class="method-icon">
-            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 39V23M24 28C13 28 9 20 10 12c9 0 15 5 14 14ZM24 23c0-10 7-16 16-16 1 10-5 17-16 18Z" fill="#075333"/><path d="M24 39c-5-3-7-7-6-11 5 0 8 3 8 8" fill="none" stroke="#075333" stroke-width="2.6" stroke-linecap="round"/></svg>
-          </div>
+          <div class="method-icon">🌱</div>
           <div class="method-copy">
             <h3>Soil Values Analysis</h3>
             <p>Enter nitrogen, phosphorus, potassium and environmental values to get a crop recommendation.</p>
@@ -595,9 +577,7 @@ if st.session_state.active_page == "Home":
     with col2:
         st.markdown("""
         <div class="method-card">
-          <div class="method-icon">
-            <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="8" width="34" height="32" rx="3" fill="none" stroke="#075333" stroke-width="3"/><circle cx="32" cy="17" r="3" fill="#75a94f"/><path d="M11 34l10-11 7 7 4-4 5 8Z" fill="#075333"/><path d="M11 36h26" stroke="#075333" stroke-width="2"/></svg>
-          </div>
+          <div class="method-icon">🖼️</div>
           <div class="method-copy">
             <h3>Upload Soil Image</h3>
             <p>Select a soil photo from your device for soil texture analysis.</p>
@@ -610,9 +590,7 @@ if st.session_state.active_page == "Home":
     with col3:
         st.markdown("""
         <div class="method-card">
-          <div class="method-icon">
-            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 16h7l3-5h12l3 5h7a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V19a3 3 0 0 1 3-3Z" fill="#075333"/><circle cx="24" cy="27" r="8" fill="#e6f3dc"/><circle cx="24" cy="27" r="5" fill="#075333"/><circle cx="36" cy="20" r="1.8" fill="#e6f3dc"/></svg>
-          </div>
+          <div class="method-icon">📸</div>
           <div class="method-copy">
             <h3>Capture Soil Image</h3>
             <p>Take a soil photo directly using your device camera.</p>
@@ -663,23 +641,20 @@ elif st.session_state.active_page == "Soil Values Analysis":
     with st.form("soil_values_form"):
         left, right = st.columns(2)
         with left:
-            nitrogen = st.number_input("Nitrogen (N)", min_value=0.0, value=None, step=1.0, placeholder="Enter nitrogen value")
-            phosphorus = st.number_input("Phosphorus (P)", min_value=0.0, value=None, step=1.0, placeholder="Enter phosphorus value")
-            potassium = st.number_input("Potassium (K)", min_value=0.0, value=None, step=1.0, placeholder="Enter potassium value")
-            temperature = st.number_input("Temperature (°C)", value=None, step=0.1, placeholder="Enter temperature")
+            nitrogen = st.number_input("Nitrogen (N)", min_value=0.0, value=90.0)
+            phosphorus = st.number_input("Phosphorus (P)", min_value=0.0, value=42.0)
+            potassium = st.number_input("Potassium (K)", min_value=0.0, value=43.0)
+            temperature = st.number_input("Temperature (°C)", value=20.8)
         with right:
-            humidity = st.number_input("Humidity (%)", min_value=0.0, max_value=100.0, value=None, step=0.1, placeholder="Enter humidity")
-            ph = st.number_input("Soil pH", min_value=0.0, max_value=14.0, value=None, step=0.1, placeholder="Enter soil pH")
-            rainfall = st.number_input("Rainfall (mm)", min_value=0.0, value=None, step=0.1, placeholder="Enter rainfall")
+            humidity = st.number_input("Humidity (%)", min_value=0.0, max_value=100.0, value=82.0)
+            ph = st.number_input("Soil pH", min_value=0.0, max_value=14.0, value=6.5)
+            rainfall = st.number_input("Rainfall (mm)", min_value=0.0, value=202.0)
 
         submitted = st.form_submit_button("Get Crop Recommendation  →", use_container_width=True)
     st.markdown('</div>', unsafe_allow_html=True)
 
     if submitted:
-        entered_values = [nitrogen, phosphorus, potassium, temperature, humidity, ph, rainfall]
-        if any(value is None for value in entered_values):
-            st.warning("Please enter all seven soil values before requesting a crop recommendation.")
-        elif crop_model is None:
+        if crop_model is None:
             st.error("Crop recommendation model could not be loaded.")
             with st.expander("Technical details"):
                 st.code(crop_model_error or "Unknown model-loading error")
