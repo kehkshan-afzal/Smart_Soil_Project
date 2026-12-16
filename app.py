@@ -53,8 +53,12 @@ header[data-testid="stHeader"] {{
     background: linear-gradient(180deg, #063824 0%, #06402b 72%, #052f20 100%);
     border-right: 1px solid rgba(255,255,255,.08);
 }}
+[data-testid="stSidebar"] {{
+    min-width: 272px;
+    max-width: 272px;
+}}
 [data-testid="stSidebar"] > div:first-child {{
-    padding: 1.1rem .85rem 1rem .85rem;
+    padding: 1.2rem .8rem 1rem .8rem;
 }}
 [data-testid="stSidebar"] * {{
     color: #f5fbf4;
@@ -65,17 +69,17 @@ header[data-testid="stHeader"] {{
 }}
 
 [data-testid="stSidebar"] .stButton {{
-    margin: 2px 0;
+    margin: 5px 0;
 }}
 [data-testid="stSidebar"] .stButton > button {{
     width: 100%;
-    min-height: 38px;
-    height: 38px;
+    min-height: 48px;
+    height: 48px;
     justify-content: flex-start;
     text-align: left;
-    padding: 0 12px;
-    border-radius: 8px;
-    font-size: 13px;
+    padding: 0 15px;
+    border-radius: 13px;
+    font-size: 14px;
     font-weight: 600;
     box-shadow: none;
     background: transparent;
@@ -93,29 +97,38 @@ header[data-testid="stHeader"] {{
     border: 1px solid rgba(255,255,255,.10);
 }}
 [data-testid="stSidebar"] .stButton > button [data-testid="stMarkdownContainer"] p {{
-    font-size: 13px;
+    font-size: 14px;
     margin: 0;
+}}
+[data-testid="stSidebar"] .stButton > button [data-testid="stIconMaterial"] {{
+    font-size: 22px !important;
 }}
 [data-testid="stSidebar"] [data-testid="stIconMaterial"] {{
     font-size: 19px !important;
 }}
 .brand {{
     text-align: center;
-    padding: 8px 0 12px 0;
+    padding: 12px 0 20px 0;
 }}
-.brand-mark {{ display: none; }}
+.brand-mark {{
+    display: block;
+    color: #8bd34b;
+    font-size: 54px;
+    line-height: 1;
+    margin: 0 auto 7px auto;
+}}
 .brand-title {{
     color: white;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 30px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 31px;
     font-weight: 700;
-    line-height: 1.15;
+    line-height: 1.12;
 }}
 .brand-sub {{
-    color: #d2e4d5;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 14px;
-    margin-top: 5px;
+    color: #e0eee3;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 16px;
+    margin-top: 6px;
 }}
 .sidebar-bottom {{
     position: relative;
@@ -508,19 +521,19 @@ def go_to(page_name):
 with st.sidebar:
     st.markdown("""
     <div class="brand">
-      <div class="brand-mark">🌿</div>
+      <div class="brand-mark">🌱</div>
       <div class="brand-title">Smart Soil</div>
       <div class="brand-sub">Agriculture Intelligence</div>
     </div>
     <hr>
     """, unsafe_allow_html=True)
 
+    # Keep the same four-item order as the reference design.
     pages = [
         ("Home", ":material/home:"),
-        ("About Project", ":material/info:"),
-        ("Soil Values Analysis", ":material/science:"),
+        ("Soil Values Analysis", ":material/eco:"),
         ("Soil Image Analysis", ":material/photo_camera:"),
-        ("Camera Capture", ":material/photo_camera_front:"),
+        ("About Project", ":material/info:"),
     ]
     for page_name, page_icon in pages:
         if st.button(
@@ -595,7 +608,7 @@ if st.session_state.active_page == "Home":
         </div>
         """, unsafe_allow_html=True)
         st.button("Open Camera  →", key="home_camera", use_container_width=True,
-                  on_click=go_to, args=("Camera Capture",))
+                  on_click=go_to, args=("Soil Image Analysis",))
 
 
 # ---------------- ABOUT PROJECT ----------------
@@ -685,26 +698,25 @@ elif st.session_state.active_page == "Soil Image Analysis":
     </div>
     """, unsafe_allow_html=True)
 
-    uploaded_image = st.file_uploader("Choose a soil image", type=["jpg", "jpeg", "png"])
-    if uploaded_image is not None:
-        soil_image = Image.open(uploaded_image).convert("RGB")
-        st.image(soil_image, caption="Uploaded Soil Image", use_container_width=True)
-        st.success("Image uploaded successfully.")
-        show_soil_prediction(soil_image, "analyze_uploaded_soil_image")
+    upload_tab, camera_tab = st.tabs(["📁 Upload Image", "📸 Capture with Camera"])
 
+    with upload_tab:
+        uploaded_image = st.file_uploader(
+            "Choose a soil image",
+            type=["jpg", "jpeg", "png"],
+            key="soil_image_upload"
+        )
+        if uploaded_image is not None:
+            soil_image = Image.open(uploaded_image).convert("RGB")
+            st.image(soil_image, caption="Uploaded Soil Image", use_container_width=True)
+            st.success("Image uploaded successfully.")
+            show_soil_prediction(soil_image, "analyze_uploaded_soil_image")
 
-# ---------------- CAMERA CAPTURE ----------------
-elif st.session_state.active_page == "Camera Capture":
-    st.markdown("""
-    <div class="page-banner">
-      <h1>📸 Capture Soil Image</h1>
-      <p>Use your device camera to take a picture of your soil sample.</p>
-    </div>
-    """, unsafe_allow_html=True)
-
-    camera_image = st.camera_input("Take a picture of your soil")
-    if camera_image is not None:
-        soil_image = Image.open(camera_image).convert("RGB")
-        st.image(soil_image, caption="Captured Soil Image", use_container_width=True)
-        st.success("Soil image captured successfully.")
-        show_soil_prediction(soil_image, "analyze_camera_soil_image")
+    with camera_tab:
+        st.write("Take a soil photo directly using your device camera.")
+        camera_image = st.camera_input("Take a picture of your soil", key="soil_camera_input")
+        if camera_image is not None:
+            soil_image = Image.open(camera_image).convert("RGB")
+            st.image(soil_image, caption="Captured Soil Image", use_container_width=True)
+            st.success("Soil image captured successfully.")
+            show_soil_prediction(soil_image, "analyze_camera_soil_image")
