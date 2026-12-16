@@ -92,12 +92,13 @@ header[data-testid="stHeader"] {{
 [data-testid="stSidebar"] [data-testid="stRadio"] label:hover {{
     background: rgba(255,255,255,.10);
 }}
-.sidebar-bottom {{
+.sidebar-bottom {
     position: relative;
     isolation: isolate;
     overflow: hidden;
     margin-top: 20px;
     padding: 22px 8px 12px 8px;
+    min-height: 112px;
     background: transparent;
     text-align: center;
     border-top: 1px solid rgba(220,245,224,.24);
@@ -106,40 +107,29 @@ header[data-testid="stHeader"] {{
     font-style: italic;
     font-size: 16px;
     line-height: 1.45;
-}}
+    text-shadow: 0 1px 5px rgba(3,35,23,.35);
+}
 .sidebar-bottom::before,
-.sidebar-bottom::after {{
+.sidebar-bottom::after {
     content: "";
     position: absolute;
     z-index: -1;
-    bottom: -13px;
-    width: 112px;
-    height: 92px;
+    bottom: -28px;
+    width: 190px;
+    height: 185px;
     pointer-events: none;
-    opacity: .18;
+    opacity: .20;
+    background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjEwIj4KPGcgZmlsbD0iIzhmYmQ3OCIgc3Ryb2tlPSIjYzdlM2FkIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxwYXRoIGQ9Ik0xNiAyMDUgUTY1IDEzNSAxMjMgMzUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzliYzU4YSIgc3Ryb2tlLXdpZHRoPSI1Ii8+CjxwYXRoIGQ9Ik00MiAxNzIgQzUgMTYzIDEgMTMwIDEyIDEwMyBDNDMgMTExIDYxIDEzOSA0MiAxNzJaIi8+CjxwYXRoIGQ9Ik01OCAxNDggQzM1IDExMSA0OCA3OCA3NSA1OCBDOTQgOTEgODggMTI2IDU4IDE0OFoiLz4KPHBhdGggZD0iTTgzIDExMSBDNzEgNzYgOTEgNDUgMTI1IDMyIEMxMzcgNjcgMTE5IDk4IDgzIDExMVoiLz4KPHBhdGggZD0iTTM2IDE4MyBDNjEgMTUxIDk0IDE0NyAxMjEgMTYyIEMxMDAgMTkwIDY2IDIwMSAzNiAxODNaIi8+CjxwYXRoIGQ9Ik03NiAxMzMgQzEwMiAxMDEgMTM4IDEwMSAxNjIgMTIyIEMxMzggMTQ4IDEwNCAxNTQgNzYgMTMzWiIvPgo8cGF0aCBkPSJNMTEwIDgwIEMxMjggNDcgMTY0IDM5IDE5MiA1NyBDMTcyIDg2IDE0MCA5OCAxMTAgODBaIi8+CjxwYXRoIGQ9Ik0xMTggMTc0IEMxNDMgMTQzIDE3OCAxNDAgMjA1IDE2MCBDMTgyIDE4NyAxNDcgMTk0IDExOCAxNzRaIi8+CjwvZz48L3N2Zz4=");
+    background-size: contain;
     background-repeat: no-repeat;
-}}
-.sidebar-bottom::before {{
-    left: -15px;
-    transform: rotate(-9deg);
-    background-image:
-      radial-gradient(ellipse 10px 25px at 23% 66%, #9fca83 96%, transparent 100%),
-      radial-gradient(ellipse 10px 25px at 42% 47%, #9fca83 96%, transparent 100%),
-      radial-gradient(ellipse 10px 25px at 61% 27%, #9fca83 96%, transparent 100%),
-      linear-gradient(58deg, transparent 48%, #9fca83 49% 51%, transparent 52%);
-}}
-.sidebar-bottom::after {{
-    right: -16px;
-    transform: scaleX(-1) rotate(-9deg);
-    background-image:
-      radial-gradient(ellipse 10px 25px at 23% 66%, #9fca83 96%, transparent 100%),
-      radial-gradient(ellipse 10px 25px at 42% 47%, #9fca83 96%, transparent 100%),
-      radial-gradient(ellipse 10px 25px at 61% 27%, #9fca83 96%, transparent 100%),
-      linear-gradient(58deg, transparent 48%, #9fca83 49% 51%, transparent 52%);
-}}
-.sidebar-bottom {{
-    text-shadow: 0 1px 5px rgba(3,35,23,.35);
-}}
+}
+.sidebar-bottom::before {
+    left: -29px;
+}
+.sidebar-bottom::after {
+    right: -29px;
+    transform: scaleX(-1);
+}
 .topline {{
     display: flex;
     justify-content: flex-end;
@@ -249,28 +239,34 @@ header[data-testid="stHeader"] {{
     position: relative;
     overflow: hidden;
 }}
-.method-card:before {{
+.method-card:before {
     content: "";
     position: absolute;
-    width: 102px;
-    height: 62px;
-    right: -18px;
-    bottom: -8px;
-    border-radius: 100% 0 100% 0;
-    background: linear-gradient(135deg, rgba(112,166,91,.22), rgba(213,235,194,.48));
-    transform: rotate(-24deg);
-}}
-.method-card:after {{
+    width: 150px;
+    height: 130px;
+    left: -18px;
+    bottom: -42px;
+    background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjEwIj4KPGcgZmlsbD0iIzhmYmQ3OCIgc3Ryb2tlPSIjYzdlM2FkIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxwYXRoIGQ9Ik0xNiAyMDUgUTY1IDEzNSAxMjMgMzUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzliYzU4YSIgc3Ryb2tlLXdpZHRoPSI1Ii8+CjxwYXRoIGQ9Ik00MiAxNzIgQzUgMTYzIDEgMTMwIDEyIDEwMyBDNDMgMTExIDYxIDEzOSA0MiAxNzJaIi8+CjxwYXRoIGQ9Ik01OCAxNDggQzM1IDExMSA0OCA3OCA3NSA1OCBDOTQgOTEgODggMTI2IDU4IDE0OFoiLz4KPHBhdGggZD0iTTgzIDExMSBDNzEgNzYgOTEgNDUgMTI1IDMyIEMxMzcgNjcgMTE5IDk4IDgzIDExMVoiLz4KPHBhdGggZD0iTTM2IDE4MyBDNjEgMTUxIDk0IDE0NyAxMjEgMTYyIEMxMDAgMTkwIDY2IDIwMSAzNiAxODNaIi8+CjxwYXRoIGQ9Ik03NiAxMzMgQzEwMiAxMDEgMTM4IDEwMSAxNjIgMTIyIEMxMzggMTQ4IDEwNCAxNTQgNzYgMTMzWiIvPgo8cGF0aCBkPSJNMTEwIDgwIEMxMjggNDcgMTY0IDM5IDE5MiA1NyBDMTcyIDg2IDE0MCA5OCAxMTAgODBaIi8+CjxwYXRoIGQ9Ik0xMTggMTc0IEMxNDMgMTQzIDE3OCAxNDAgMjA1IDE2MCBDMTgyIDE4NyAxNDcgMTk0IDExOCAxNzRaIi8+CjwvZz48L3N2Zz4=");
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: .20;
+    transform: rotate(-9deg);
+    pointer-events: none;
+}
+.method-card:after {
     content: "";
     position: absolute;
-    width: 70px;
-    height: 42px;
-    right: 25px;
-    bottom: -18px;
-    border-radius: 100% 0 100% 0;
-    background: rgba(143,190,117,.14);
-    transform: rotate(18deg);
-}}
+    width: 138px;
+    height: 120px;
+    right: -38px;
+    bottom: -44px;
+    background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjEwIj4KPGcgZmlsbD0iIzhmYmQ3OCIgc3Ryb2tlPSIjYzdlM2FkIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxwYXRoIGQ9Ik0xNiAyMDUgUTY1IDEzNSAxMjMgMzUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzliYzU4YSIgc3Ryb2tlLXdpZHRoPSI1Ii8+CjxwYXRoIGQ9Ik00MiAxNzIgQzUgMTYzIDEgMTMwIDEyIDEwMyBDNDMgMTExIDYxIDEzOSA0MiAxNzJaIi8+CjxwYXRoIGQ9Ik01OCAxNDggQzM1IDExMSA0OCA3OCA3NSA1OCBDOTQgOTEgODggMTI2IDU4IDE0OFoiLz4KPHBhdGggZD0iTTgzIDExMSBDNzEgNzYgOTEgNDUgMTI1IDMyIEMxMzcgNjcgMTE5IDk4IDgzIDExMVoiLz4KPHBhdGggZD0iTTM2IDE4MyBDNjEgMTUxIDk0IDE0NyAxMjEgMTYyIEMxMDAgMTkwIDY2IDIwMSAzNiAxODNaIi8+CjxwYXRoIGQ9Ik03NiAxMzMgQzEwMiAxMDEgMTM4IDEwMSAxNjIgMTIyIEMxMzggMTQ4IDEwNCAxNTQgNzYgMTMzWiIvPgo8cGF0aCBkPSJNMTEwIDgwIEMxMjggNDcgMTY0IDM5IDE5MiA1NyBDMTcyIDg2IDE0MCA5OCAxMTAgODBaIi8+CjxwYXRoIGQ9Ik0xMTggMTc0IEMxNDMgMTQzIDE3OCAxNDAgMjA1IDE2MCBDMTgyIDE4NyAxNDcgMTk0IDExOCAxNzRaIi8+CjwvZz48L3N2Zz4=");
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: .17;
+    transform: scaleX(-1) rotate(-8deg);
+    pointer-events: none;
+}
 .method-icon {{
     width: 50px;
     height: 50px;
@@ -283,6 +279,11 @@ header[data-testid="stHeader"] {{
     margin: 0;
     grid-column: 1;
     grid-row: 1 / span 2;
+}}
+.method-icon svg {{
+    width: 34px;
+    height: 34px;
+    display: block;
 }}
 .method-copy {{
     grid-column: 2;
@@ -579,7 +580,9 @@ if st.session_state.active_page == "Home":
     with col1:
         st.markdown("""
         <div class="method-card">
-          <div class="method-icon">🌱</div>
+          <div class="method-icon">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 39V23M24 28C13 28 9 20 10 12c9 0 15 5 14 14ZM24 23c0-10 7-16 16-16 1 10-5 17-16 18Z" fill="#075333"/><path d="M24 39c-5-3-7-7-6-11 5 0 8 3 8 8" fill="none" stroke="#075333" stroke-width="2.6" stroke-linecap="round"/></svg>
+          </div>
           <div class="method-copy">
             <h3>Soil Values Analysis</h3>
             <p>Enter nitrogen, phosphorus, potassium and environmental values to get a crop recommendation.</p>
@@ -592,7 +595,9 @@ if st.session_state.active_page == "Home":
     with col2:
         st.markdown("""
         <div class="method-card">
-          <div class="method-icon">🖼️</div>
+          <div class="method-icon">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="8" width="34" height="32" rx="3" fill="none" stroke="#075333" stroke-width="3"/><circle cx="32" cy="17" r="3" fill="#75a94f"/><path d="M11 34l10-11 7 7 4-4 5 8Z" fill="#075333"/><path d="M11 36h26" stroke="#075333" stroke-width="2"/></svg>
+          </div>
           <div class="method-copy">
             <h3>Upload Soil Image</h3>
             <p>Select a soil photo from your device for soil texture analysis.</p>
@@ -605,7 +610,9 @@ if st.session_state.active_page == "Home":
     with col3:
         st.markdown("""
         <div class="method-card">
-          <div class="method-icon">📸</div>
+          <div class="method-icon">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 16h7l3-5h12l3 5h7a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V19a3 3 0 0 1 3-3Z" fill="#075333"/><circle cx="24" cy="27" r="8" fill="#e6f3dc"/><circle cx="24" cy="27" r="5" fill="#075333"/><circle cx="36" cy="20" r="1.8" fill="#e6f3dc"/></svg>
+          </div>
           <div class="method-copy">
             <h3>Capture Soil Image</h3>
             <p>Take a soil photo directly using your device camera.</p>
@@ -656,20 +663,23 @@ elif st.session_state.active_page == "Soil Values Analysis":
     with st.form("soil_values_form"):
         left, right = st.columns(2)
         with left:
-            nitrogen = st.number_input("Nitrogen (N)", min_value=0.0, value=90.0)
-            phosphorus = st.number_input("Phosphorus (P)", min_value=0.0, value=42.0)
-            potassium = st.number_input("Potassium (K)", min_value=0.0, value=43.0)
-            temperature = st.number_input("Temperature (°C)", value=20.8)
+            nitrogen = st.number_input("Nitrogen (N)", min_value=0.0, value=None, step=1.0, placeholder="Enter nitrogen value")
+            phosphorus = st.number_input("Phosphorus (P)", min_value=0.0, value=None, step=1.0, placeholder="Enter phosphorus value")
+            potassium = st.number_input("Potassium (K)", min_value=0.0, value=None, step=1.0, placeholder="Enter potassium value")
+            temperature = st.number_input("Temperature (°C)", value=None, step=0.1, placeholder="Enter temperature")
         with right:
-            humidity = st.number_input("Humidity (%)", min_value=0.0, max_value=100.0, value=82.0)
-            ph = st.number_input("Soil pH", min_value=0.0, max_value=14.0, value=6.5)
-            rainfall = st.number_input("Rainfall (mm)", min_value=0.0, value=202.0)
+            humidity = st.number_input("Humidity (%)", min_value=0.0, max_value=100.0, value=None, step=0.1, placeholder="Enter humidity")
+            ph = st.number_input("Soil pH", min_value=0.0, max_value=14.0, value=None, step=0.1, placeholder="Enter soil pH")
+            rainfall = st.number_input("Rainfall (mm)", min_value=0.0, value=None, step=0.1, placeholder="Enter rainfall")
 
         submitted = st.form_submit_button("Get Crop Recommendation  →", use_container_width=True)
     st.markdown('</div>', unsafe_allow_html=True)
 
     if submitted:
-        if crop_model is None:
+        entered_values = [nitrogen, phosphorus, potassium, temperature, humidity, ph, rainfall]
+        if any(value is None for value in entered_values):
+            st.warning("Please enter all seven soil values before requesting a crop recommendation.")
+        elif crop_model is None:
             st.error("Crop recommendation model could not be loaded.")
             with st.expander("Technical details"):
                 st.code(crop_model_error or "Unknown model-loading error")
