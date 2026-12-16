@@ -68,10 +68,12 @@ header[data-testid="stHeader"] {{
     margin: 2px 0;
 }}
 [data-testid="stSidebar"] .stButton > button {{
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
     width: 100%;
     min-height: 38px;
     height: 38px;
-    justify-content: flex-start;
     text-align: left;
     padding: 0 12px;
     border-radius: 8px;
@@ -81,6 +83,35 @@ header[data-testid="stHeader"] {{
     background: transparent;
     color: #f5fbf4;
     border: 1px solid transparent;
+}}
+[data-testid="stSidebar"] .stButton > button > div {{
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    width: 100%;
+}}
+[data-testid="stSidebar"] .stButton > button [data-testid="stIconMaterial"],
+[data-testid="stSidebar"] .stButton > button .material-symbols-rounded {{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+    font-size: 19px !important;
+    line-height: 1;
+    margin: 0;
+}}
+[data-testid="stSidebar"] .stButton > button [data-testid="stMarkdownContainer"] {{
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}}
+[data-testid="stSidebar"] .stButton > button [data-testid="stMarkdownContainer"] p {{
+    margin: 0;
+    line-height: 1.2;
 }}
 [data-testid="stSidebar"] .stButton > button:hover {{
     background: rgba(255,255,255,.10);
@@ -638,20 +669,23 @@ elif st.session_state.active_page == "Soil Values Analysis":
     with st.form("soil_values_form"):
         left, right = st.columns(2)
         with left:
-            nitrogen = st.number_input("Nitrogen (N)", min_value=0.0, value=90.0)
-            phosphorus = st.number_input("Phosphorus (P)", min_value=0.0, value=42.0)
-            potassium = st.number_input("Potassium (K)", min_value=0.0, value=43.0)
-            temperature = st.number_input("Temperature (°C)", value=20.8)
+            nitrogen = st.number_input("Nitrogen (N)", min_value=0.0, value=None, step=1.0, placeholder="Enter nitrogen")
+            phosphorus = st.number_input("Phosphorus (P)", min_value=0.0, value=None, step=1.0, placeholder="Enter phosphorus")
+            potassium = st.number_input("Potassium (K)", min_value=0.0, value=None, step=1.0, placeholder="Enter potassium")
+            temperature = st.number_input("Temperature (°C)", value=None, step=0.1, placeholder="Enter temperature")
         with right:
-            humidity = st.number_input("Humidity (%)", min_value=0.0, max_value=100.0, value=82.0)
-            ph = st.number_input("Soil pH", min_value=0.0, max_value=14.0, value=6.5)
-            rainfall = st.number_input("Rainfall (mm)", min_value=0.0, value=202.0)
+            humidity = st.number_input("Humidity (%)", min_value=0.0, max_value=100.0, value=None, step=0.1, placeholder="Enter humidity")
+            ph = st.number_input("Soil pH", min_value=0.0, max_value=14.0, value=None, step=0.1, placeholder="Enter soil pH")
+            rainfall = st.number_input("Rainfall (mm)", min_value=0.0, value=None, step=0.1, placeholder="Enter rainfall")
 
         submitted = st.form_submit_button("Get Crop Recommendation  →", use_container_width=True)
     st.markdown('</div>', unsafe_allow_html=True)
 
     if submitted:
-        if crop_model is None:
+        entered_values = [nitrogen, phosphorus, potassium, temperature, humidity, ph, rainfall]
+        if any(value is None for value in entered_values):
+            st.warning("Please enter all seven soil values before getting a crop recommendation.")
+        elif crop_model is None:
             st.error("Crop recommendation model could not be loaded.")
             with st.expander("Technical details"):
                 st.code(crop_model_error or "Unknown model-loading error")
