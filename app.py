@@ -100,7 +100,7 @@ header[data-testid="stHeader"] {{
 [data-testid="stSidebar"] [data-testid="stRadio"] label [data-testid="stMarkdownContainer"] {{
     padding-left: 2px;
 }}
-.sidebar-bottom {
+.sidebar-bottom {{
     position: relative;
     isolation: isolate;
     overflow: hidden;
@@ -115,8 +115,8 @@ header[data-testid="stHeader"] {{
     font-style: italic;
     font-size: 16px;
     line-height: 1.45;
-}
-.sidebar-bottom::before {
+}}
+.sidebar-bottom::before {{
     content: "";
     position: absolute;
     z-index: -1;
@@ -127,7 +127,7 @@ header[data-testid="stHeader"] {{
     pointer-events: none;
     opacity: .23;
     background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNjAgMjIwIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiM4ZmJmOTEiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMTUgMjEwIEM3NSAxNjAgMTIwIDEwMCAyMDUgMTgiLz48cGF0aCBkPSJNNTggMTc1IEMzNSAxNDUgMjQgMTE4IDMwIDg4IEM2MiAxMDUgNzcgMTMzIDcwIDE2MyIvPjxwYXRoIGQ9Ik05MSAxNDUgQzc3IDExMiA4MCA4MiA5OSA1NCBDMTIxIDgzIDEyMSAxMTQgMTAzIDEzOSIvPjxwYXRoIGQ9Ik0xMjcgMTExIEMxMjMgNzcgMTM3IDQ4IDE2NSAyOSBDMTc5IDYxIDE2NyA5MSAxNDAgMTA5Ii8+PHBhdGggZD0iTTE1OCA3OCBDMTY3IDQ4IDE5NCAyOSAyMjYgMjYgQzIyNCA2MCAyMDIgODIgMTY5IDg1Ii8+PHBhdGggZD0iTTM5IDE5MCBDNzAgMTkwIDk0IDIwMiAxMDkgMjI2Ii8+PC9nPjxnIGZpbGw9IiM2ZmFlNzkiIG9wYWNpdHk9Ii43OCI+PHBhdGggZD0iTTMwIDg4IEM1IDU4IDkgMjggMzAgOCBDNTYgMzYgNTggNjUgMzAgODhaIi8+PHBhdGggZD0iTTk5IDU0IEM4NiAyMiAxMDAgMCAxMjcgLTEwIEMxNDMgMjEgMTMyIDQzIDk5IDU0WiIvPjxwYXRoIGQ9Ik0xNjUgMjkgQzE2NCAwIDE4OCAtMTcgMjE3IC0xNyBDMjE4IDEzIDE5NyAzMyAxNjUgMjlaIi8+PHBhdGggZD0iTTcwIDE2MyBDMzkgMTUxIDI3IDEyOCAzMCA5OSBDNjEgMTExIDc3IDEzNiA3MCAxNjNaIi8+PC9nPjwvc3ZnPg==") center / contain no-repeat;
-}
+}}
 .topline {{
     display: flex;
     justify-content: flex-end;
@@ -237,7 +237,7 @@ header[data-testid="stHeader"] {{
     position: relative;
     overflow: hidden;
 }}
-.method-card:before {
+.method-card:before {{
     content: "";
     position: absolute;
     right: -22px;
@@ -247,7 +247,7 @@ header[data-testid="stHeader"] {{
     opacity: .13;
     pointer-events: none;
     background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNjAgMjIwIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiM4ZmJmOTEiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMTUgMjEwIEM3NSAxNjAgMTIwIDEwMCAyMDUgMTgiLz48cGF0aCBkPSJNNTggMTc1IEMzNSAxNDUgMjQgMTE4IDMwIDg4IEM2MiAxMDUgNzcgMTMzIDcwIDE2MyIvPjxwYXRoIGQ9Ik05MSAxNDUgQzc3IDExMiA4MCA4MiA5OSA1NCBDMTIxIDgzIDEyMSAxMTQgMTAzIDEzOSIvPjxwYXRoIGQ9Ik0xMjcgMTExIEMxMjMgNzcgMTM3IDQ4IDE2NSAyOSBDMTc5IDYxIDE2NyA5MSAxNDAgMTA5Ii8+PHBhdGggZD0iTTE1OCA3OCBDMTY3IDQ4IDE5NCAyOSAyMjYgMjYgQzIyNCA2MCAyMDIgODIgMTY5IDg1Ii8+PHBhdGggZD0iTTM5IDE5MCBDNzAgMTkwIDk0IDIwMiAxMDkgMjI2Ii8+PC9nPjxnIGZpbGw9IiM2ZmFlNzkiIG9wYWNpdHk9Ii43OCI+PHBhdGggZD0iTTMwIDg4IEM1IDU4IDkgMjggMzAgOCBDNTYgMzYgNTggNjUgMzAgODhaIi8+PHBhdGggZD0iTTk5IDU0IEM4NiAyMiAxMDAgMCAxMjcgLTEwIEMxNDMgMjEgMTMyIDQzIDk5IDU0WiIvPjxwYXRoIGQ9Ik0xNjUgMjkgQzE2NCAwIDE4OCAtMTcgMjE3IC0xNyBDMjE4IDEzIDE5NyAzMyAxNjUgMjlaIi8+PHBhdGggZD0iTTcwIDE2MyBDMzkgMTUxIDI3IDEyOCAzMCA5OSBDNjEgMTExIDc3IDEzNiA3MCAxNjNaIi8+PC9nPjwvc3ZnPg==") center / contain no-repeat;
-}
+}}
 .method-icon {{
     width: 50px;
     height: 50px;
