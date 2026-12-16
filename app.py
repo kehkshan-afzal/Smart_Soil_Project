@@ -130,22 +130,45 @@ header[data-testid="stHeader"] {{
     font-size: 16px;
     margin-top: 6px;
 }}
-.sidebar-bottom {{
+.sidebar-bottom {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    margin-top: 20px;
-    padding: 22px 8px 12px 8px;
-    min-height: 118px;
+    margin-top: 92px;
+    padding: 145px 8px 12px 8px;
+    min-height: 300px;
     background: transparent;
     text-align: center;
     border-top: 1px solid rgba(220,245,224,.24);
     color: #e3f1e4;
-    font-family: 'DM Sans', sans-serif;
+    font-family: Georgia, 'Times New Roman', serif;
     font-style: italic;
     font-size: 16px;
     line-height: 1.45;
-}}
+}
+.sidebar-bottom::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: -44px;
+    bottom: 2px;
+    width: 235px;
+    height: 285px;
+    background-image: url("data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20220%20300'><g%20fill='none'%20stroke='%2388c99a'%20stroke-width='2'%20opacity='.78'><path%20d='M12%20290%20C45%20225%2080%20160%20170%2030'/><path%20d='M42%20238%20C4%20220%201%20183%2012%20157%20C43%20166%2060%20197%2042%20238Z'/><path%20d='M76%20180%20C37%20160%2036%20124%2053%2099%20C83%20112%2095%20147%2076%20180Z'/><path%20d='M111%20126%20C80%2096%2091%2062%20116%2043%20C139%2069%20137%20103%20111%20126Z'/><path%20d='M48%20229%20C80%20225%20103%20201%20105%20173%20C74%20174%2053%20195%2048%20229Z'/><path%20d='M87%20166%20C121%20158%20143%20132%20139%20104%20C108%20113%2091%20135%2087%20166Z'/><path%20d='M123%20107%20C155%2095%20174%2069%20165%2043%20C139%2057%20125%2079%20123%20107Z'/></g></svg>");
+    background-repeat: no-repeat;
+    background-size: contain;
+    opacity: .55;
+    transform: rotate(-8deg);
+}
+.sidebar-bottom::after {
+    content: "❧";
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #3c9a68;
+    font-size: 28px;
+}
 .topline {{
     display: flex;
     justify-content: flex-end;
@@ -177,9 +200,23 @@ header[data-testid="stHeader"] {{
     position: relative;
     z-index: 2;
 }}
-.hero {{
+.hero {
     position: relative;
-}}
+}
+.hero::before {
+    content: "";
+    position: absolute;
+    left: -22px;
+    bottom: -34px;
+    width: 145px;
+    height: 205px;
+    background-image: url("data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20220%20300'><g%20fill='none'%20stroke='%2388c99a'%20stroke-width='2'%20opacity='.78'><path%20d='M12%20290%20C45%20225%2080%20160%20170%2030'/><path%20d='M42%20238%20C4%20220%201%20183%2012%20157%20C43%20166%2060%20197%2042%20238Z'/><path%20d='M76%20180%20C37%20160%2036%20124%2053%2099%20C83%20112%2095%20147%2076%20180Z'/><path%20d='M111%20126%20C80%2096%2091%2062%20116%2043%20C139%2069%20137%20103%20111%20126Z'/><path%20d='M48%20229%20C80%20225%20103%20201%20105%20173%20C74%20174%2053%20195%2048%20229Z'/><path%20d='M87%20166%20C121%20158%20143%20132%20139%20104%20C108%20113%2091%20135%2087%20166Z'/><path%20d='M123%20107%20C155%2095%20174%2069%20165%2043%20C139%2057%20125%2079%20123%20107Z'/></g></svg>");
+    background-repeat: no-repeat;
+    background-size: contain;
+    opacity: .48;
+    z-index: 1;
+    pointer-events: none;
+}
 .hero-pill {{
     display: inline-flex;
     align-items: center;
@@ -273,6 +310,33 @@ header[data-testid="stHeader"] {{
     grid-column: 2;
     position: relative;
     z-index: 1;
+}}
+.method-card::before {{
+    content: "";
+    position: absolute;
+    left: -20px;
+    bottom: -58px;
+    width: 115px;
+    height: 150px;
+    background-image: url("data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20220%20300'><g%20fill='none'%20stroke='%2388c99a'%20stroke-width='2'%20opacity='.78'><path%20d='M12%20290%20C45%20225%2080%20160%20170%2030'/><path%20d='M42%20238%20C4%20220%201%20183%2012%20157%20C43%20166%2060%20197%2042%20238Z'/><path%20d='M76%20180%20C37%20160%2036%20124%2053%2099%20C83%20112%2095%20147%2076%20180Z'/><path%20d='M111%20126%20C80%2096%2091%2062%20116%2043%20C139%2069%20137%20103%20111%20126Z'/><path%20d='M48%20229%20C80%20225%20103%20201%20105%20173%20C74%20174%2053%20195%2048%20229Z'/><path%20d='M87%20166%20C121%20158%20143%20132%20139%20104%20C108%20113%2091%20135%2087%20166Z'/><path%20d='M123%20107%20C155%2095%20174%2069%20165%2043%20C139%2057%20125%2079%20123%20107Z'/></g></svg>");
+    background-repeat: no-repeat;
+    background-size: contain;
+    opacity: .24;
+    pointer-events: none;
+}}
+.method-card::after {{
+    content: "";
+    position: absolute;
+    right: -28px;
+    bottom: -70px;
+    width: 115px;
+    height: 150px;
+    background-image: url("data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20220%20300'><g%20fill='none'%20stroke='%2388c99a'%20stroke-width='2'%20opacity='.78'><path%20d='M12%20290%20C45%20225%2080%20160%20170%2030'/><path%20d='M42%20238%20C4%20220%201%20183%2012%20157%20C43%20166%2060%20197%2042%20238Z'/><path%20d='M76%20180%20C37%20160%2036%20124%2053%2099%20C83%20112%2095%20147%2076%20180Z'/><path%20d='M111%20126%20C80%2096%2091%2062%20116%2043%20C139%2069%20137%20103%20111%20126Z'/><path%20d='M48%20229%20C80%20225%20103%20201%20105%20173%20C74%20174%2053%20195%2048%20229Z'/><path%20d='M87%20166%20C121%20158%20143%20132%20139%20104%20C108%20113%2091%20135%2087%20166Z'/><path%20d='M123%20107%20C155%2095%20174%2069%20165%2043%20C139%2057%20125%2079%20123%20107Z'/></g></svg>");
+    background-repeat: no-repeat;
+    background-size: contain;
+    opacity: .18;
+    transform: scaleX(-1);
+    pointer-events: none;
 }}
 .method-card h3 {{
     color: #123e2b;
@@ -521,7 +585,7 @@ def go_to(page_name):
 with st.sidebar:
     st.markdown("""
     <div class="brand">
-      <div class="brand-mark">🌱</div>
+      <div class="brand-mark">🌿</div>
       <div class="brand-title">Smart Soil</div>
       <div class="brand-sub">Agriculture Intelligence</div>
     </div>
@@ -568,13 +632,13 @@ if st.session_state.active_page == "Home":
     <div class="section-subtitle">Choose an analysis method to explore your soil information.</div>
     """, unsafe_allow_html=True)
 
-    # Three compact horizontal method cards, all visible together on the home page.
+    # Three home-page feature cards arranged like the supplied reference.
     col1, col2, col3 = st.columns(3, gap="small")
 
     with col1:
         st.markdown("""
         <div class="method-card">
-          <div class="method-icon"><span class="material-symbols-rounded">science</span></div>
+          <div class="method-icon"><span class="material-symbols-rounded">psychiatry</span></div>
           <div class="method-copy">
             <h3>Soil Values Analysis</h3>
             <p>Enter nitrogen, phosphorus, potassium and environmental values to get a crop recommendation.</p>
@@ -587,28 +651,29 @@ if st.session_state.active_page == "Home":
     with col2:
         st.markdown("""
         <div class="method-card">
-          <div class="method-icon"><span class="material-symbols-rounded">photo_library</span></div>
+          <div class="method-icon"><span class="material-symbols-rounded">photo_camera</span></div>
           <div class="method-copy">
-            <h3>Upload Soil Image</h3>
-            <p>Select a soil photo from your device for soil texture analysis.</p>
+            <h3>Soil Image Analysis</h3>
+            <p>Upload a soil image or capture one using your camera for soil texture analysis.</p>
           </div>
         </div>
         """, unsafe_allow_html=True)
-        st.button("Upload Image  →", key="home_image", use_container_width=True,
+        st.button("Analyze Image  →", key="home_image", use_container_width=True,
                   on_click=go_to, args=("Soil Image Analysis",))
 
     with col3:
         st.markdown("""
         <div class="method-card">
-          <div class="method-icon"><span class="material-symbols-rounded">photo_camera</span></div>
+          <div class="method-icon"><span class="material-symbols-rounded">info</span></div>
           <div class="method-copy">
-            <h3>Capture Soil Image</h3>
-            <p>Take a soil photo directly using your device camera.</p>
+            <h3>About Project</h3>
+            <p>Learn more about our project, technology and objectives.</p>
           </div>
         </div>
         """, unsafe_allow_html=True)
-        st.button("Open Camera  →", key="home_camera", use_container_width=True,
-                  on_click=go_to, args=("Soil Image Analysis",))
+        st.button("Know More  →", key="home_about", use_container_width=True,
+                  on_click=go_to, args=("About Project",))
+
 
 
 # ---------------- ABOUT PROJECT ----------------
@@ -651,26 +716,40 @@ elif st.session_state.active_page == "Soil Values Analysis":
     with st.form("soil_values_form"):
         left, right = st.columns(2)
         with left:
-            nitrogen = st.number_input("Nitrogen (N)", min_value=0.0, value=90.0)
-            phosphorus = st.number_input("Phosphorus (P)", min_value=0.0, value=42.0)
-            potassium = st.number_input("Potassium (K)", min_value=0.0, value=43.0)
-            temperature = st.number_input("Temperature (°C)", value=20.8)
+            nitrogen = st.number_input("Nitrogen (N)", min_value=0.0, value=None, placeholder="Enter nitrogen value", step=1.0)
+            phosphorus = st.number_input("Phosphorus (P)", min_value=0.0, value=None, placeholder="Enter phosphorus value", step=1.0)
+            potassium = st.number_input("Potassium (K)", min_value=0.0, value=None, placeholder="Enter potassium value", step=1.0)
+            temperature = st.number_input("Temperature (°C)", value=None, placeholder="Enter temperature", step=0.1)
         with right:
-            humidity = st.number_input("Humidity (%)", min_value=0.0, max_value=100.0, value=82.0)
-            ph = st.number_input("Soil pH", min_value=0.0, max_value=14.0, value=6.5)
-            rainfall = st.number_input("Rainfall (mm)", min_value=0.0, value=202.0)
+            humidity = st.number_input("Humidity (%)", min_value=0.0, max_value=100.0, value=None, placeholder="Enter humidity", step=0.1)
+            ph = st.number_input("Soil pH", min_value=0.0, max_value=14.0, value=None, placeholder="Enter soil pH", step=0.1)
+            rainfall = st.number_input("Rainfall (mm)", min_value=0.0, value=None, placeholder="Enter rainfall", step=1.0)
 
         submitted = st.form_submit_button("Get Crop Recommendation  →", use_container_width=True)
     st.markdown('</div>', unsafe_allow_html=True)
 
     if submitted:
-        if crop_model is None:
+        entered_values = {
+            "Nitrogen (N)": nitrogen,
+            "Phosphorus (P)": phosphorus,
+            "Potassium (K)": potassium,
+            "Temperature (°C)": temperature,
+            "Humidity (%)": humidity,
+            "Soil pH": ph,
+            "Rainfall (mm)": rainfall,
+        }
+        missing_values = [name for name, value in entered_values.items() if value is None]
+
+        if missing_values:
+            st.warning("Please enter all values before requesting a crop recommendation: " +
+                       ", ".join(missing_values))
+        elif crop_model is None:
             st.error("Crop recommendation model could not be loaded.")
             with st.expander("Technical details"):
                 st.code(crop_model_error or "Unknown model-loading error")
         else:
             try:
-                model_input = np.array([[nitrogen, phosphorus, potassium, temperature, humidity, ph, rainfall]])
+                model_input = np.array([[nitrogen, phosphorus, potassium, temperature, humidity, ph, rainfall]], dtype=float)
                 prediction = crop_model.predict(model_input)[0]
                 st.markdown(f"""
                 <div class="result-panel">
